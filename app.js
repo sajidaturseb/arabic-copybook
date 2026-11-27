@@ -164,7 +164,11 @@ function renderChoices(){
     els.itemList.append(button);
   });
   const active=els.itemList.querySelector('.active');
-  if(active)els.itemList.scrollLeft=Math.max(0,active.offsetLeft-els.itemList.offsetLeft-12);
+  if(active){
+    const listRect=els.itemList.getBoundingClientRect();
+    const itemRect=active.getBoundingClientRect();
+    els.itemList.scrollLeft+=itemRect.left-listRect.left-(listRect.width-itemRect.width)/2;
+  }
 }
 function render(resetInk=true){
   renderStatic();
