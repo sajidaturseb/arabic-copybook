@@ -73,5 +73,6 @@ h2{font-size:clamp(1.6rem,5.4vw,2.2rem);line-height:1.1;margin:0}
 .tip p{margin:0;color:#536961;font-size:.96rem;line-height:1.55}
 footer{padding:0 24px 30px;text-align:center;color:#6b7d73;font-size:.78rem}
 @media(max-width:520px){.hero{padding:18px 19px 28px}.hero-kicker{margin-top:25px}.hero-desc{font-size:1rem}.hero-pattern{display:none}.language-button{padding:7px 10px;font-size:.84rem}main{padding:18px 15px 26px}.stage-tabs{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}.stage-tab{min-height:52px;flex-direction:row;font-size:.9rem}.stage-tab:last-child{grid-column:1/-1}.practice{padding:16px;border-radius:20px}.practice-heading h2{font-size:1.8rem}.sample-char{min-width:64px;height:64px;font-size:3rem}.board{height:min(40vh,350px);min-height:290px}.item{flex-basis:72px;height:83px}.button{font-size:.93rem}.tip{padding:17px}}
+@media(max-width:520px){.section-heading{align-items:flex-start;flex-direction:column;gap:8px}.count{align-self:flex-start}}
 @media(max-width:350px){.practice-heading h2{font-size:1.55rem}.item{flex-basis:66px}.button{font-size:.88rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation-duration:.01ms!important}}

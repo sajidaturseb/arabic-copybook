@@ -165,9 +165,10 @@ function renderChoices(){
   });
   const active=els.itemList.querySelector('.active');
   if(active){
-    const listRect=els.itemList.getBoundingClientRect();
-    const itemRect=active.getBoundingClientRect();
-    els.itemList.scrollLeft+=itemRect.left-listRect.left-(listRect.width-itemRect.width)/2;
+    requestAnimationFrame(()=>{
+      const first=els.itemList.firstElementChild;
+      if(first)els.itemList.scrollLeft=active.offsetLeft-first.offsetLeft-(els.itemList.clientWidth-active.clientWidth)/2;
+    });
   }
 }
 function render(resetInk=true){
