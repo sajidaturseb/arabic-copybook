@@ -14,24 +14,28 @@
     <header class="hero">
       <div class="hero-top">
         <div class="seal" aria-hidden="true">✦</div>
-        <span class="pilot-badge">Пробный образец</span>
+        <div class="language-switch" role="group" aria-label="Язык интерфейса">
+          <button id="langRu" type="button" class="language-button active" aria-pressed="true">Русский</button>
+          <button id="langTt" type="button" class="language-button" aria-pressed="false">Татарча</button>
+        </div>
       </div>
-      <p class="hero-kicker">Интерактивный тренажёр арабского письма</p>
-      <h1>Арабские<br>прописи</h1>
-      <p class="hero-desc">Посмотрите движение буквы и повторите его пальцем или стилусом. Можно тренироваться столько раз, сколько нужно.</p>
+      <p class="hero-kicker" data-i18n="heroKicker">Интерактивный тренажёр арабского письма</p>
+      <h1 id="heroTitle">Арабские<br>прописи</h1>
+      <p class="hero-desc" data-i18n="heroDesc">Посмотрите движение буквы и повторите его пальцем или стилусом. Можно тренироваться столько раз, сколько нужно.</p>
+      <span class="pilot-badge" data-i18n="pilotBadge">Пробный образец</span>
       <div class="hero-pattern" aria-hidden="true">۞ ۞ ۞</div>
     </header>
 
     <main>
-      <nav class="stage-tabs" aria-label="Разделы тренажёра">
-        <button id="lettersTab" type="button" class="stage-tab active" aria-current="page">Буквы</button>
-        <button id="marksTab" type="button" class="stage-tab">Огласовки</button>
+      <nav id="stageNav" class="stage-tabs" aria-label="Разделы тренажёра">
+        <button id="lettersTab" type="button" class="stage-tab active" aria-current="page" data-i18n="lettersTab">Буквы</button>
+        <button id="marksTab" type="button" class="stage-tab" data-i18n="marksTab">Огласовки</button>
       </nav>
 
       <section class="picker" aria-labelledby="pickerTitle">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Начните здесь</p>
+            <p class="eyebrow" data-i18n="startHere">Начните здесь</p>
             <h2 id="pickerTitle">Выберите букву</h2>
           </div>
           <span id="pickerCount" class="count">7 букв</span>
@@ -50,16 +54,16 @@
         </div>
 
         <div id="board" class="board">
-          <div class="board-label">Пишите здесь</div>
+          <div class="board-label" data-i18n="boardLabel">Пишите здесь</div>
           <svg id="guide" class="guide" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
           <canvas id="inkCanvas" aria-label="Поле для письма пальцем или стилусом"></canvas>
         </div>
         <p id="status" class="status" aria-live="polite">Золотая точка показывает, где начать.</p>
 
         <div class="actions">
-          <button id="showDemo" type="button" class="button button-primary"><span aria-hidden="true">◉</span> Показать движение</button>
+          <button id="showDemo" type="button" class="button button-primary"><span aria-hidden="true">◉</span> <span data-i18n="demoButton">Показать движение</span></button>
           <button id="toggleGuide" type="button" class="button button-secondary">Без подсказки</button>
-          <button id="clearInk" type="button" class="button button-secondary">Стереть</button>
+          <button id="clearInk" type="button" class="button button-secondary" data-i18n="clearButton">Стереть</button>
           <button id="nextItem" type="button" class="button button-next">Следующая буква</button>
         </div>
       </section>
@@ -67,12 +71,12 @@
       <aside class="tip">
         <div class="tip-icon" aria-hidden="true">✦</div>
         <div>
-          <h2>Учимся постепенно</h2>
-          <p>Сначала обведите букву по образцу. Затем скройте подсказку и напишите её самостоятельно. Огласовки можно потренировать отдельно.</p>
+          <h2 data-i18n="tipTitle">Учимся постепенно</h2>
+          <p data-i18n="tipText">Сначала обведите букву по образцу. Затем скройте подсказку и напишите её самостоятельно. Огласовки можно потренировать отдельно.</p>
         </div>
       </aside>
     </main>
-    <footer>Арабские прописи · Образец для обсуждения</footer>
+    <footer data-i18n="footer">Арабские прописи · Образец для обсуждения</footer>
   </div>
 </body>
 </html>

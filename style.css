@@ -10,7 +10,10 @@ button:focus-visible{outline:3px solid #ad7645;outline-offset:3px}
 .hero>*{position:relative;z-index:1}
 .hero-top{display:flex;align-items:center;justify-content:space-between}
 .seal{display:grid;place-items:center;width:47px;height:47px;border-radius:14px;background:var(--gold);color:var(--teal-dark);font-size:30px;box-shadow:0 3px 0 #a97940}
-.pilot-badge{border:1px solid #d7bd8b81;border-radius:999px;color:#f3dfba;padding:5px 12px;font-size:.83rem;letter-spacing:.02em}
+.language-switch{display:flex;gap:4px;padding:4px;border:1px solid #d7bd8b81;border-radius:13px;background:#ffffff12}
+.language-button{min-height:42px;border:0;border-radius:9px;padding:7px 14px;background:transparent;color:#fff;font-weight:700;font-size:.91rem}
+.language-button.active{background:var(--gold-light);color:var(--teal-dark);box-shadow:0 2px 0 #aa8852}
+.pilot-badge{display:inline-block;margin-top:17px;border:1px solid #d7bd8b81;border-radius:999px;color:#f3dfba;padding:5px 12px;font-size:.83rem;letter-spacing:.02em}
 .hero-kicker{margin:34px 0 7px;color:#f0d6a5;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 h1,h2,h3,p{margin-top:0}
 h1,h2{font-family:Georgia,"Times New Roman",serif}
@@ -60,6 +63,6 @@ h2{font-size:clamp(1.6rem,5.4vw,2.2rem);line-height:1.1;margin:0}
 .tip h2{font-size:1.35rem;margin-bottom:8px}
 .tip p{margin:0;color:#536961;font-size:.96rem;line-height:1.55}
 footer{padding:0 24px 30px;text-align:center;color:#6b7d73;font-size:.78rem}
-@media(max-width:520px){.hero{padding:18px 19px 28px}.hero-kicker{margin-top:25px}.hero-desc{font-size:1rem}.hero-pattern{display:none}main{padding:18px 15px 26px}.stage-tabs{margin-bottom:22px}.practice{padding:16px;border-radius:20px}.practice-heading h2{font-size:1.8rem}.sample-char{min-width:64px;height:64px;font-size:3rem}.board{height:min(40vh,350px);min-height:290px}.item{flex-basis:72px;height:83px}.button{font-size:.93rem}.tip{padding:17px}}
+@media(max-width:520px){.hero{padding:18px 19px 28px}.hero-kicker{margin-top:25px}.hero-desc{font-size:1rem}.hero-pattern{display:none}.language-button{padding:7px 10px;font-size:.84rem}main{padding:18px 15px 26px}.stage-tabs{margin-bottom:22px}.practice{padding:16px;border-radius:20px}.practice-heading h2{font-size:1.8rem}.sample-char{min-width:64px;height:64px;font-size:3rem}.board{height:min(40vh,350px);min-height:290px}.item{flex-basis:72px;height:83px}.button{font-size:.93rem}.tip{padding:17px}}
 @media(max-width:350px){.practice-heading h2{font-size:1.55rem}.item{flex-basis:66px}.button{font-size:.88rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation-duration:.01ms!important}}
