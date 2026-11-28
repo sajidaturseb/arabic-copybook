@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#113d3a">
   <meta name="description" content="Арабские прописи — интерактивный тренажёр письма пальцем и стилусом.">
   <title>Арабские прописи · Тренажёр арабского письма</title>
-  <link rel="stylesheet" href="style.css?v=20261128-full29">
-  <script defer src="curriculum.js?v=20261128-full29"></script>
-  <script defer src="app.js?v=20261128-full29"></script>
+  <link rel="stylesheet" href="style.css?v=20261128-review1">
+  <script defer src="curriculum.js?v=20261128-review1"></script>
+  <script defer src="app.js?v=20261128-review1"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -76,7 +76,6 @@
       <section class="practice" aria-labelledby="practiceTitle">
         <div class="practice-heading">
           <div>
-            <p id="practiceEyebrow" class="eyebrow">Буква 1 из 7</p>
             <h2 id="practiceTitle">Алиф</h2>
             <p id="practiceHint" class="practice-hint">Ведите сверху вниз.</p>
             <p id="bookRef" class="book-ref"></p>
@@ -84,29 +83,26 @@
           <div id="sampleChar" class="sample-char" lang="ar" dir="rtl" aria-label="Алиф">ا</div>
         </div>
 
+        <div id="exerciseChoices" class="exercise-choices" role="group" aria-label="Выбор упражнения" hidden></div>
+
         <div class="board-tools" aria-label="Управление доской">
           <button id="showDemo" type="button" class="button button-primary"><span aria-hidden="true">◉</span> <span data-i18n="demoButton">Показать движение</span></button>
           <button id="toggleGuide" type="button" class="button button-secondary">Без подсказки</button>
           <button id="clearInk" type="button" class="button button-secondary" data-i18n="clearButton">Стереть</button>
         </div>
-        <div id="inkColors" class="ink-colors" role="group" aria-label="Цвет письма" hidden>
-          <span class="ink-colors-label" data-i18n="inkColorLabel">Цвет письма</span>
-          <button type="button" class="ink-color active" data-ink="base" aria-pressed="true"><span class="ink-swatch ink-swatch-base" aria-hidden="true"></span><span data-i18n="inkBase">Буква</span></button>
-          <button type="button" class="ink-color" data-ink="mark" aria-pressed="false"><span class="ink-swatch ink-swatch-mark" aria-hidden="true"></span><span data-i18n="inkMark">Огласовка</span></button>
-        </div>
-
         <div id="board" class="board">
           <div class="board-label" data-i18n="boardLabel">Пишите здесь</div>
           <div id="textGuide" class="text-guide" lang="ar" dir="rtl" aria-hidden="true"></div>
           <svg id="guide" class="guide" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
           <canvas id="inkCanvas" aria-label="Поле для письма пальцем или стилусом"></canvas>
         </div>
+        <div id="inkColors" class="ink-colors" role="group" aria-label="Цвет письма" hidden>
+          <span class="ink-colors-label" data-i18n="inkColorLabel">Цвет письма</span>
+          <button type="button" class="ink-color active" data-ink="base" aria-pressed="true"><span class="ink-swatch ink-swatch-base" aria-hidden="true"></span><span data-i18n="inkBase">Буква</span></button>
+          <button type="button" class="ink-color" data-ink="mark" aria-pressed="false"><span class="ink-swatch ink-swatch-mark" aria-hidden="true"></span><span data-i18n="inkMark">Огласовка</span></button>
+        </div>
         <p id="status" class="status" aria-live="polite">Золотая точка показывает, где начать.</p>
 
-        <div class="actions">
-          <button id="nextItem" type="button" class="button button-next">Следующая буква</button>
-          <button id="nextLetterAfterWords" type="button" class="button button-secondary" hidden>Следующая буква →</button>
-        </div>
       </section>
 
       </div>

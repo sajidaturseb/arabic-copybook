@@ -1,11 +1,11 @@
 // The sequence and the practice words follow the user's «Азбука Корана».
-// For the first introductory lessons the book has syllables before full words.
+// The first five lessons practice full words introduced later in the same book.
 const curriculum = [
-  {char:'ا',pages:'5–6',joins:false,words:['اَ','اِ','اُ'],early:true},
-  {char:'ء',pages:'8–10',hamza:true,words:['أَ','إِ','أُ'],early:true},
-  {char:'و',pages:'11–12',joins:false,words:['وَ','وِ','وُ'],early:true},
-  {char:'ي',pages:'13–14',joins:true,words:['يَوَ','يَوُ','يَأَ'],early:true},
-  {char:'ن',pages:'15–18',joins:true,words:['نَوَ','نَيَ','أَنَ'],early:true},
+  {char:'ا',pages:'5–6',joins:false,words:['أَبٌ','نَارًا','أَمِيرٌ']},
+  {char:'ء',pages:'8–10',hamza:true,words:['أَبٌ','أَمِيرٌ','إِثْنَانِ']},
+  {char:'و',pages:'11–12',joins:false,words:['وَلِيَ','وَدُودٌ','أَنْوَارٌ']},
+  {char:'ي',pages:'13–14',joins:true,words:['وَلِيَ','لَيْلٌ','بَيْنَ']},
+  {char:'ن',pages:'15–18',joins:true,words:['نَامَ','نَارًا','بَيْنَ']},
   {char:'م',pages:'19–22',joins:true,words:['نَامَ','أَنَامُ','يَنَامُ']},
   {char:'ل',pages:'24–28',joins:true,words:['وَلِيَ','مَالَ','لَيْلٌ']},
   {char:'ر',pages:'29–33',joins:false,words:['نَارًا','أَنْوَارٌ','أَمِيرٌ']},
