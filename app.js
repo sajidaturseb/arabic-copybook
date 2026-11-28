@@ -167,6 +167,10 @@ Object.assign(copy.tt,{
 });
 copy.ru.demoPending='Показать образец';
 copy.tt.demoPending='Үрнәкне күрсәтү';
+Object.assign(copy.ru,{guideOn:'С образцом',guideOff:'Без образца'});
+Object.assign(copy.tt,{guideOn:'Үрнәк белән',guideOff:'Үрнәксез'});
+Object.assign(copy.ru,{howWritten:'Показать, как пишется',statusDemo:'Посмотрите, как появляется правильная форма буквы.',statusDemoDone:'Теперь напишите эту форму сами.'});
+Object.assign(copy.tt,{howWritten:'Ничек язылганын күрсәтү',statusDemo:'Хәрефнең дөрес формасы ничек барлыкка килүен карагыз.',statusDemoDone:'Хәзер бу форманы үзегез языгыз.'});
 Object.assign(copy.ru,{inkColorLabel:'Цвет письма',inkBase:'Буква',inkMark:'Огласовка'});
 Object.assign(copy.tt,{inkColorLabel:'Язу төсе',inkBase:'Хәреф',inkMark:'Хәрәкә'});
 Object.assign(copy.ru,{
@@ -177,9 +181,9 @@ Object.assign(copy.ru,{
   introStep2:'Форма буквы — посмотрите её место в слове. Некоторые буквы не соединяются со следующей.',
   introStep3:'Огласовки — поставьте знаки над буквой или под ней.',
   introStep4:'Соединение — потренируйтесь писать буквы вместе.',
-  introStep5:'Слова — обведите три слова из азбуки на доске.',
+  introStep5:'Слова — напишите три слова на линиях, глядя на образцы справа.',
   boardIntroTitle:'Как пользоваться доской',
-  boardIntroText:'Пишите пальцем на белом поле. Если вам удобнее проводить тонкие линии, можно использовать стилус. «Стереть» очищает доску, а «Без подсказки» скрывает образец.',
+  boardIntroText:'Пишите пальцем на белом поле. Если вам удобнее проводить тонкие линии, можно использовать стилус. «Стереть» очищает доску, а кнопка «С образцом / Без образца» показывает её состояние.',
   openAlphabet:'Перейти к буквам',backToIntro:'← Введение',
   alphabetTitle:'29 букв',alphabetDesc:'Выберите букву из списка и откройте её упражнения.',
   heroActions:{cover:'Начать',intro:'К 29 буквам',alphabet:'Выбрать букву',letter:'К пяти этапам'}
@@ -192,9 +196,9 @@ Object.assign(copy.tt,{
   introStep2:'Хәреф формасы — сүздәге урынын карагыз. Кайбер хәрефләр киләсе хәрефкә тоташмый.',
   introStep3:'Хәрәкәләр — билгеләрне хәрефнең өстенә яки астына куегыз.',
   introStep4:'Тоташтыру — хәрефләрне бергә язып күнегегез.',
-  introStep5:'Сүзләр — әлифбадагы өч сүзне тактада кабатлап языгыз.',
+  introStep5:'Сүзләр — уң яктагы үрнәкләргә карап, өч сүзне сызыкларга языгыз.',
   boardIntroTitle:'Такта белән ничек эшләргә',
-  boardIntroText:'Ак кырга бармак белән языгыз. Нечкәрәк сызыклар язу уңайлырак булса, стилус кулланырга мөмкин. «Сөртү» тактаны чистарта, ә «Үрнәксез» үрнәкне яшерә.',
+  boardIntroText:'Ак кырга бармак белән языгыз. Нечкәрәк сызыклар өчен стилус кулланырга мөмкин. «Сөртү» тактаны чистарта, «Үрнәк белән / Үрнәксез» төймәсе үрнәкнең хәлен күрсәтә.',
   openAlphabet:'Хәрефләргә күчү',backToIntro:'← Кереш',
   alphabetTitle:'29 хәреф',alphabetDesc:'Исемлектән хәрефне сайлап, аның күнегүләрен ачыгыз.',
   heroActions:{cover:'Башлау',intro:'29 хәрефкә күчү',alphabet:'Хәрефне сайлау',letter:'Биш этапка күчү'}
@@ -235,6 +239,10 @@ const activeLetter=()=>items.letters[state.letterIndex];
 const activeStageItems=()=>state.stage==='letters'?items.letters:stageContent.get(activeLetter().char)[state.stage];
 const activeItem=()=>state.stage==='letters'?activeLetter():activeStageItems()[state.index];
 const t=()=>copy[state.lang];
+function syncGuideButton(){
+  els.toggleGuide.textContent=state.showGuide?t().guideOn:t().guideOff;
+  els.toggleGuide.setAttribute('aria-pressed',String(state.showGuide));
+}
 
 function renderStatic(){
   const words=t();
@@ -306,16 +314,6 @@ function drawGuide(){
   els.guide.replaceChildren();
   const rect=els.board.getBoundingClientRect();
   els.guide.setAttribute('viewBox',`0 0 ${rect.width} ${rect.height}`);
-  if(state.stage==='words')return;
-  const item=activeItem();
-  for(const [index,points] of (item.strokes||[]).entries()){
-    const isMark=state.stage==='marks'&&index>0;
-    els.guide.append(svg('path',{d:pathData(points),class:isMark?'trace mark-trace':'trace'}));
-    const [x,y]=boardPoint(points[0]);
-    els.guide.append(svg('circle',{cx:x,cy:y,r:7,class:isMark?'start-ring mark-start':'start-ring'}));
-    els.guide.append(svg('circle',{cx:x,cy:y,r:2.5,class:isMark?'start-core mark-start':'start-core'}));
-  }
-  for(const point of item.dots||[]){const [x,y]=boardPoint(point);els.guide.append(svg('circle',{cx:x,cy:y,r:5,class:'dot'}))}
 }
 function renderChoices(){
   els.itemList.replaceChildren();
@@ -378,7 +376,7 @@ function render(resetInk=true){
   const item=activeItem();
   const wordStage=state.stage==='words';
   els.practiceTitle.textContent=wordStage?(state.lang==='ru'?'Три слова':'Өч сүз'):state.stage==='letters'?item.name[state.lang]:state.stage==='forms'?t().stage2:state.stage==='marks'?t().stage3:t().stage4;
-  els.practiceHint.textContent=wordStage?(state.lang==='ru'?'Обведите каждое слово пальцем по светлому образцу.':'Һәр сүзне якты үрнәк буенча бармак белән языгыз.'):item.hint[state.lang];
+  els.practiceHint.textContent=wordStage?(state.lang==='ru'?'Смотрите на слова справа и пишите их на трёх линиях.':'Уң яктагы сүзләргә карап, аларны өч сызыкка языгыз.'):item.hint[state.lang];
   const entry=curriculumByLetter.get(activeLetter().char);
   els.bookRef.textContent=wordStage?(state.lang==='ru'?'Слова из «Азбуки Корана».':'«Коръән әлифбасы»ннан сүзләр.'):(state.lang==='ru'?`«Азбука Корана», с. ${entry.pages}.`:`«Коръән әлифбасы», ${entry.pages} нче битләр.`);
   els.sampleChar.hidden=wordStage;
@@ -386,25 +384,35 @@ function render(resetInk=true){
   els.textGuide.classList.toggle('word-list',wordStage);
   if(wordStage){
     els.textGuide.replaceChildren(...activeStageItems().map(word=>{
-      const line=document.createElement('span');
+      const row=document.createElement('div');
+      row.className='word-row';
+      const model=document.createElement('span');
       const length=[...word.char.replace(/[\u064B-\u065F\u0670\u0640]/g,'')].length;
-      line.className='word-guide '+(length<=3?'word-short':length>=6?'word-long':'word-medium');
-      line.textContent=word.char;
-      return line;
+      model.className='word-model '+(length<=3?'word-short':length>=6?'word-long':'word-medium');
+      model.textContent=word.char;
+      const line=document.createElement('span');
+      line.className='word-write-line';
+      row.append(model,line);
+      return row;
     }));
-  }else els.textGuide.textContent=item.textGuide||'';
+  }else{
+    const glyph=document.createElement('span');
+    glyph.className='glyph-model';
+    glyph.textContent=item.char;
+    els.textGuide.replaceChildren(glyph);
+  }
   els.board.classList.toggle('stage-word',wordStage||state.stage==='joinedMarks');
   els.board.classList.toggle('stage-words',wordStage);
   els.sampleChar.classList.toggle('sample-long',state.stage==='joinedMarks');
   els.demo.hidden=wordStage;
   els.demo.disabled=false;
-  els.demo.querySelector('[data-i18n="demoButton"]').textContent=item.strokes?t().demoButton:t().demoPending;
+  els.demo.querySelector('[data-i18n="demoButton"]').textContent=t().howWritten;
   els.demo.title='';
   els.inkColors.hidden=!['marks','joinedMarks','words'].includes(state.stage);
   els.inkButtons.forEach(button=>{const active=button.dataset.ink===state.inkColor;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});
   els.board.classList.toggle('hide-guide',!state.showGuide);
-  els.toggleGuide.textContent=state.showGuide?t().guideOff:t().guideOn;
-  els.status.textContent=wordStage?(state.lang==='ru'?'Пишите поверх трёх светлых слов.':'Өч якты сүз өстеннән языгыз.'):(state.showGuide?(item.strokes?t().statusStart:t().statusText):t().statusFree);
+  syncGuideButton();
+  els.status.textContent=wordStage?(state.lang==='ru'?'Пишите каждое слово на свободной линии.':'Һәр сүзне буш сызыкка языгыз.'):(state.showGuide?t().statusText:t().statusFree);
   drawGuide();if(resetInk)clearInk(false);else redrawInk();
 }
 function openLetter(index){state.letterIndex=index;state.view='letter';state.stage='letters';state.index=index;state.showGuide=true;state.inkColor='base';render();resizeCanvas();window.scrollTo({top:0,behavior:'smooth'})}
@@ -451,34 +459,16 @@ function clearInk(updateStatus=true){
   if(updateStatus)els.status.textContent=t().statusClear;
 }
 async function showDemo(){
-  if(!activeItem().strokes){
-    state.showGuide=true;
-    els.board.classList.remove('hide-guide');
-    els.toggleGuide.textContent=t().guideOff;
-    els.textGuide.classList.remove('guide-flash');
-    void els.textGuide.offsetWidth;
-    els.textGuide.classList.add('guide-flash');
-    els.status.textContent=state.lang==='ru'?'Сравните образец с тем, что написали на доске.':'Үрнәкне тактада язганыгыз белән чагыштырыгыз.';
-    return;
-  }
   clearDemo();
   const token=state.demoToken;
   state.showGuide=true;els.board.classList.remove('hide-guide');
-  els.toggleGuide.textContent=t().guideOff;
+  syncGuideButton();
   els.status.textContent=t().statusDemo;
-  for(const [index,points] of (activeItem().strokes||[]).entries()){
-    if(token!==state.demoToken)return;
-    const path=svg('path',{d:pathData(points),class:state.stage==='marks'&&index>0?'demo-line mark-demo':'demo-line'});
-    els.guide.append(path);
-    const length=path.getTotalLength();
-    path.style.strokeDasharray=String(length);
-    path.style.strokeDashoffset=String(length);
-    state.animation=path.animate([{strokeDashoffset:length},{strokeDashoffset:0}],{duration:Math.max(750,length*12),easing:'ease-in-out',fill:'forwards'});
-    try{await state.animation.finished}catch{return}
-    path.style.strokeDashoffset='0';
-  }
+  const glyph=els.textGuide.querySelector('.glyph-model');
+  if(!glyph)return;
+  state.animation=glyph.animate([{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0)'}],{duration:1300,easing:'ease-in-out'});
+  try{await state.animation.finished}catch{return}
   if(token!==state.demoToken)return;
-  for(const point of activeItem().dots||[]){const [x,y]=boardPoint(point);els.guide.append(svg('circle',{cx:x,cy:y,r:5,class:'demo-dot'}))}
   els.status.textContent=t().statusDemoDone;
 }
 
@@ -515,8 +505,8 @@ els.demo.addEventListener('click',showDemo);
 els.toggleGuide.addEventListener('click',()=>{
   clearDemo();state.showGuide=!state.showGuide;
   els.board.classList.toggle('hide-guide',!state.showGuide);
-  els.toggleGuide.textContent=state.showGuide?t().guideOff:t().guideOn;
-  els.status.textContent=state.showGuide?t().statusTrace:t().statusFree;
+  syncGuideButton();
+  els.status.textContent=state.stage==='words'?(state.lang==='ru'?'Пишите каждое слово на свободной линии.':'Һәр сүзне буш сызыкка языгыз.'):(state.showGuide?t().statusText:t().statusFree);
 });
 els.clear.addEventListener('click',()=>clearInk());
 els.inkButtons.forEach(button=>button.addEventListener('click',()=>{

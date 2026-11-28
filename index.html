@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#113d3a">
   <meta name="description" content="Арабские прописи — интерактивный тренажёр письма пальцем и стилусом.">
   <title>Арабские прописи · Тренажёр арабского письма</title>
-  <link rel="stylesheet" href="style.css?v=20261128-review2">
+  <link rel="stylesheet" href="style.css?v=20261128-final1">
   <script defer src="curriculum.js?v=20261128-review1"></script>
-  <script defer src="app.js?v=20261128-review2"></script>
+  <script defer src="app.js?v=20261128-final1"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -52,7 +52,7 @@
           <li data-i18n="introStep4">Соединение — пишите буквы вместе.</li>
           <li data-i18n="introStep5">Слова — потренируйтесь на коротких словах из азбуки.</li>
         </ol>
-        <div class="intro-board-note"><strong data-i18n="boardIntroTitle">Как пользоваться доской</strong><p data-i18n="boardIntroText">Пишите пальцем или стилусом на белом поле. Тонкая линия помогает держать строку. Кнопка «Стереть» очищает доску, а «Без подсказки» скрывает образец.</p></div>
+        <div class="intro-board-note"><strong data-i18n="boardIntroTitle">Как пользоваться доской</strong><p data-i18n="boardIntroText">Пишите пальцем или стилусом на белом поле. Кнопка «Стереть» очищает доску, а «С образцом / Без образца» показывает, виден ли образец.</p></div>
         <button id="openAlphabet" type="button" class="button button-primary" data-i18n="openAlphabet">Перейти к буквам</button>
       </section>
 
@@ -86,8 +86,8 @@
         <div id="exerciseChoices" class="exercise-choices" role="group" aria-label="Выбор упражнения" hidden></div>
 
         <div class="board-tools" aria-label="Управление доской">
-          <button id="showDemo" type="button" class="button button-primary"><span aria-hidden="true">◉</span> <span data-i18n="demoButton">Показать движение</span></button>
-          <button id="toggleGuide" type="button" class="button button-secondary">Без подсказки</button>
+          <button id="showDemo" type="button" class="button button-primary"><span aria-hidden="true">◉</span> <span data-i18n="demoButton">Показать, как пишется</span></button>
+          <button id="toggleGuide" type="button" class="button button-secondary" aria-pressed="true">С образцом</button>
           <button id="clearInk" type="button" class="button button-secondary" data-i18n="clearButton">Стереть</button>
         </div>
         <div id="board" class="board">
