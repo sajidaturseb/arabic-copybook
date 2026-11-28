@@ -251,7 +251,10 @@ footer{color:#6b7d73}
 .exercise-choice.active{border-color:#9d2b29;background:#ce403a;color:#fff;box-shadow:0 2px 0 #842823}
 .ink-color.active{border-color:#a92d29;box-shadow:0 0 0 2px #ce403a,0 2px 0 #caa96d}
 .board{width:calc(100% - 38px);margin-inline:auto}
-.board.stage-words .text-guide{top:18px;bottom:18px;left:10px;right:10px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;overflow:hidden;font-size:clamp(1.8rem,8.5vw,2.7rem);line-height:1.15;white-space:nowrap}
+.board.stage-words .text-guide{top:18px;bottom:18px;left:10px;right:10px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;overflow:hidden;color:#5c9b86ba;line-height:1.15;white-space:nowrap}
 .word-guide{display:block;width:100%;min-width:0;direction:rtl;text-align:center}
+.word-guide.word-short{font-size:3.4rem}
+.word-guide.word-medium{font-size:3rem}
+.word-guide.word-long{font-size:2.5rem}
 .board.stage-words:before{display:none}
-@media(max-width:520px){.letter-hero .stage-number{width:26px;height:26px;font-size:.72rem}.exercise-choices{gap:6px}.exercise-choice{min-height:38px;padding:6px 8px;font-size:.78rem}.board.stage-words .text-guide{font-size:clamp(1.75rem,8.5vw,2.2rem)}}
+@media(max-width:520px){.letter-hero .stage-number{width:26px;height:26px;font-size:.72rem}.exercise-choices{gap:6px}.exercise-choice{min-height:38px;padding:6px 8px;font-size:.78rem}}

@@ -385,7 +385,13 @@ function render(resetInk=true){
   if(!wordStage){els.sampleChar.textContent=item.char;els.sampleChar.setAttribute('aria-label',item.name[state.lang]);}
   els.textGuide.classList.toggle('word-list',wordStage);
   if(wordStage){
-    els.textGuide.replaceChildren(...activeStageItems().map(word=>{const line=document.createElement('span');line.className='word-guide';line.textContent=word.char;return line;}));
+    els.textGuide.replaceChildren(...activeStageItems().map(word=>{
+      const line=document.createElement('span');
+      const length=[...word.char.replace(/[\u064B-\u065F\u0670\u0640]/g,'')].length;
+      line.className='word-guide '+(length<=3?'word-short':length>=6?'word-long':'word-medium');
+      line.textContent=word.char;
+      return line;
+    }));
   }else els.textGuide.textContent=item.textGuide||'';
   els.board.classList.toggle('stage-word',wordStage||state.stage==='joinedMarks');
   els.board.classList.toggle('stage-words',wordStage);
