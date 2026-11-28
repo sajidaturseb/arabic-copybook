@@ -263,3 +263,5 @@ footer{color:#6b7d73}
 .board.hide-guide.stage-words .word-model{opacity:0}
 .board.stage-words:before{display:none}
 @media(max-width:520px){.letter-hero .stage-number{width:26px;height:26px;font-size:.72rem}.exercise-choices{gap:6px}.exercise-choice{min-height:38px;padding:6px 8px;font-size:.78rem}}
+.board:not(.stage-words) .text-guide{top:0;bottom:0;left:8px;right:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;line-height:1}
+.board:not(.stage-words) .glyph-model{flex:none;line-height:1}

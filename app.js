@@ -315,6 +315,19 @@ function drawGuide(){
   const rect=els.board.getBoundingClientRect();
   els.guide.setAttribute('viewBox',`0 0 ${rect.width} ${rect.height}`);
 }
+function fitGuide(){
+  if(state.view!=='letter'||state.stage==='words')return;
+  const glyph=els.textGuide.querySelector('.glyph-model');
+  if(!glyph)return;
+  glyph.style.fontSize='300px';
+  const glyphRect=glyph.getBoundingClientRect();
+  const boardRect=els.board.getBoundingClientRect();
+  if(!glyphRect.width||!glyphRect.height)return;
+  const availableWidth=Math.max(1,boardRect.width-28);
+  const availableHeight=Math.max(1,boardRect.height-24);
+  const scale=Math.min(1,availableWidth/glyphRect.width,availableHeight/glyphRect.height);
+  glyph.style.fontSize=`${Math.floor(300*scale)}px`;
+}
 function renderChoices(){
   els.itemList.replaceChildren();
   items.letters.forEach((item,index)=>{
@@ -413,7 +426,7 @@ function render(resetInk=true){
   els.board.classList.toggle('hide-guide',!state.showGuide);
   syncGuideButton();
   els.status.textContent=wordStage?(state.lang==='ru'?'Пишите каждое слово на свободной линии.':'Һәр сүзне буш сызыкка языгыз.'):(state.showGuide?t().statusText:t().statusFree);
-  drawGuide();if(resetInk)clearInk(false);else redrawInk();
+  drawGuide();fitGuide();if(resetInk)clearInk(false);else redrawInk();
 }
 function openLetter(index){state.letterIndex=index;state.view='letter';state.stage='letters';state.index=index;state.showGuide=true;state.inkColor='base';render();resizeCanvas();window.scrollTo({top:0,behavior:'smooth'})}
 function selectItem(index){state.index=index;state.inkColor='base';state.showGuide=true;render()}
@@ -432,7 +445,7 @@ function resizeCanvas(){
   els.canvas.width=Math.max(1,Math.round(rect.width*dpr));
   els.canvas.height=Math.max(1,Math.round(rect.height*dpr));
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  redrawInk();drawGuide();
+  redrawInk();drawGuide();fitGuide();
 }
 function pointFromEvent(event){
   const rect=els.canvas.getBoundingClientRect();
