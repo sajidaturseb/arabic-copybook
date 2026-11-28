@@ -1,0 +1,33 @@
+// The sequence and the practice words follow the user's «Азбука Корана».
+// For the first introductory lessons the book has syllables before full words.
+const curriculum = [
+  {char:'ا',pages:'5–6',joins:false,words:['اَ','اِ','اُ'],early:true},
+  {char:'ء',pages:'8–10',hamza:true,words:['أَ','إِ','أُ'],early:true},
+  {char:'و',pages:'11–12',joins:false,words:['وَ','وِ','وُ'],early:true},
+  {char:'ي',pages:'13–14',joins:true,words:['يَوَ','يَوُ','يَأَ'],early:true},
+  {char:'ن',pages:'15–18',joins:true,words:['نَوَ','نَيَ','أَنَ'],early:true},
+  {char:'م',pages:'19–22',joins:true,words:['نَامَ','أَنَامُ','يَنَامُ']},
+  {char:'ل',pages:'24–28',joins:true,words:['وَلِيَ','مَالَ','لَيْلٌ']},
+  {char:'ر',pages:'29–33',joins:false,words:['نَارًا','أَنْوَارٌ','أَمِيرٌ']},
+  {char:'ز',pages:'34–38',joins:false,words:['زَمْزَمٌ','زَلْزَلَ','مِيزَانٌ']},
+  {char:'ب',pages:'39–42',joins:true,words:['أَبٌ','بَابٍ','بَيْنَ']},
+  {char:'ت',pages:'43–47',joins:true,words:['تَابُوتٌ','تَوْبَةً','تَبَّتْ']},
+  {char:'ث',pages:'48–51',joins:true,words:['ثَوْبًا','إِثْنَانِ','ثَمِينٌ']},
+  {char:'ف',pages:'52–55',joins:true,words:['مَفَازًا','أَفْنَانٍ','رَفْرَفٍ']},
+  {char:'د',pages:'56–60',joins:false,words:['دَمْدَمَ','وَدُودٌ','تَبْدِيلًا']},
+  {char:'ذ',pages:'61–64',joins:false,words:['ذَنْبٍ','أَذَانٌ','مُنْذِرٌ']},
+  {char:'ك',pages:'65–69',joins:true,words:['مَكْتُوبٌ','مُبَارَكٌ','إِلَيْكَ']},
+  {char:'ق',pages:'70–74',joins:true,words:['قَرِينٌ','يَنْقَلِبُ','مَقَامٍ']},
+  {char:'ه',pages:'75–78',joins:true,words:['زَاهِدٌ','يَذْهَبُ','مُهَيْمِنٌ']},
+  {char:'ح',pages:'79–83',joins:true,words:['رَحِيمٌ','حَمِيدٌ','يَحْكُمُ']},
+  {char:'خ',pages:'84–88',joins:true,words:['خَالِدِينَ','خَلِيفَةٌ','أَخَذَهُمْ']},
+  {char:'ج',pages:'89–92',joins:true,words:['جَبَّارٌ','جَمِيلٌ','رِجَالٌ']},
+  {char:'ع',pages:'94–98',joins:true,words:['عَزِيزٌ','أَعْمَالٌ','مَعْرُوفٌ']},
+  {char:'غ',pages:'99–103',joins:true,words:['غَفُورٌ','غَرِيبٌ','مَغْفِرَةٌ']},
+  {char:'س',pages:'104–108',joins:true,words:['إِسْلَامٌ','سَبِيلٌ','سُبَاتًا']},
+  {char:'ش',pages:'109–113',joins:true,words:['شَدِيدٌ','شَرَابًا','شَكُورٌ']},
+  {char:'ط',pages:'114–118',joins:true,words:['مَطَرٌ','طَاعَةٌ','طَهَارَةٌ']},
+  {char:'ظ',pages:'119–123',joins:true,words:['ظَالِمٌ','حَفِيظٌ','ظَلِيلًا']},
+  {char:'ص',pages:'124–128',joins:true,words:['إِخْلَاصٌ','صَبُورٌ','صَدْرًا']},
+  {char:'ض',pages:'129–133',joins:true,words:['قَضِيبًا','ضَبْحًا','فَارِضٌ']}
+];

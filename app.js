@@ -2,12 +2,12 @@ const baStroke = [[.78,.42],[.75,.56],[.60,.60],[.42,.60],[.25,.56],[.22,.43]];
 const nunStroke = [[.70,.42],[.71,.58],[.61,.72],[.45,.73],[.31,.62],[.30,.45]];
 const items = {
   letters: [
-    {char:'ا',name:{ru:'Алиф',tt:'Әлиф'},hint:{ru:'Ведите линию сверху вниз по клеткам.',tt:'Сызыкны шакмаклар буенча өстән аска таба сызыгыз.'},measure:{ru:'По первому упражнению книги: высота алифа — 1½ клетки.',tt:'Китаптагы беренче күнегү буенча: әлифнең биеклеге — 1½ шакмак.'},strokes:[[[.50,.225],[.50,.32],[.50,.42],[.50,.51],[.50,.60]]],dots:[]},
+    {char:'ا',name:{ru:'Алиф',tt:'Әлиф'},hint:{ru:'Ведите линию сверху вниз.',tt:'Сызыкны өстән аска таба сызыгыз.'},strokes:[[[.50,.225],[.50,.32],[.50,.42],[.50,.51],[.50,.60]]],dots:[]},
     {char:'ب',name:{ru:'Ба',tt:'Бә'},hint:{ru:'Начните справа. Точка находится под буквой.',tt:'Уң яктан башлагыз. Нокта хәрефнең астында урнаша.'},strokes:[baStroke],dots:[[.50,.73]]},
     {char:'ت',name:{ru:'Та',tt:'Тә'},hint:{ru:'Начните справа. Две точки находятся над буквой.',tt:'Уң яктан башлагыз. Ике нокта хәрефнең өстендә урнаша.'},strokes:[[[.78,.45],[.75,.59],[.60,.63],[.42,.63],[.25,.59],[.22,.46]]],dots:[[.55,.33],[.45,.33]]},
     {char:'د',name:{ru:'Даль',tt:'Дәл'},hint:{ru:'Ведите линию от верхней части влево.',tt:'Өске өлештән сулга таба сызыгыз.'},strokes:[[[.44,.34],[.54,.45],[.60,.58],[.48,.63],[.35,.62]]],dots:[]},
     {char:'ر',name:{ru:'Ра',tt:'Ра'},hint:{ru:'Проведите плавную дугу ниже строки.',tt:'Сызык астына таба йомшак дуга сызыгыз.'},strokes:[[[.58,.42],[.59,.55],[.53,.68],[.41,.76],[.29,.77]]],dots:[]},
-    {char:'ن',name:{ru:'Нун',tt:'Нун'},hint:{ru:'Смотрите на форму и доли клетки в первом упражнении книги.',tt:'Китапның беренче күнегүендәге формага һәм шакмак өлешләренә карагыз.'},measure:{ru:'Образец: «Нун», первое упражнение, стр. 15. Сетка поделена на четверти клетки.',tt:'Үрнәк: «Нун», беренче күнегү, 15 нче бит. Шакмак дүрт өлешкә бүленгән.'},strokes:[nunStroke],dots:[[.50,.26]]},
+    {char:'ن',name:{ru:'Нун',tt:'Нун'},hint:{ru:'Посмотрите на форму буквы в книге.',tt:'Китаптагы хәреф формасын карагыз.'},strokes:[nunStroke],dots:[[.50,.26]]},
     {char:'و',name:{ru:'Вау',tt:'Вау'},hint:{ru:'Сначала петля, затем хвост вниз.',tt:'Башта боҗра, аннары аска таба койрык сызыгыз.'},strokes:[[[.52,.48],[.44,.42],[.51,.33],[.60,.41],[.58,.56],[.48,.69],[.34,.75]]],dots:[]}
   ],
   forms: [
@@ -25,7 +25,7 @@ const items = {
   joinedMarks: [
     {char:'نَنَنَ',name:{ru:'С фатхой',tt:'Фәтхә белән'},hint:{ru:'Соедините одну и ту же букву три раза, затем добавьте огласовки.',tt:'Бер үк хәрефне өч тапкыр тоташтырыгыз, аннары хәрәкәләрне өстәгез.'},textGuide:'نَنَنَ'},
     {char:'نِنِنِ',name:{ru:'С касрой',tt:'Кәсрә белән'},hint:{ru:'Следите, где заканчивается одна форма и начинается следующая.',tt:'Бер форма кайда тәмамланып, икенчесе кайда башлануын карагыз.'},textGuide:'نِنِنِ'},
-    {char:'نُنُنُ',name:{ru:'С даммой',tt:'Даммә белән'},hint:{ru:'Сравните высоту букв и положение знаков на клетках.',tt:'Хәреф биеклеген һәм билгеләрнең шакмактагы урынын чагыштырыгыз.'},textGuide:'نُنُنُ'}
+    {char:'نُنُنُ',name:{ru:'С даммой',tt:'Даммә белән'},hint:{ru:'Сравните буквы и положение огласовок.',tt:'Хәрефләрне һәм хәрәкәләрнең урынын чагыштырыгыз.'},textGuide:'نُنُنُ'}
   ],
   words: [
     {char:'أَنْ',name:{ru:'Слово 1',tt:'Сүз 1'},hint:{ru:'Напишите короткое слово по образцу из книги.',tt:'Китаптагы үрнәк буенча кыска сүзне языгыз.'},textGuide:'أَنْ'},
@@ -34,58 +34,211 @@ const items = {
   ]
 };
 
+// The order follows the 29 letters in «Азбука Корана».
+const letterOrder = [
+  ['ا','Алиф','Әлиф'],['ء','Хамза','Хәмзә'],['و','Вау','Вау'],
+  ['ي','Йа','Йә'],['ن','Нун','Нун'],['م','Мим','Мим'],
+  ['ل','Лям','Ләм'],['ر','Ра','Ра'],['ز','За','Зә'],
+  ['ب','Ба','Бә'],['ت','Та','Тә'],['ث','Са','Сә'],
+  ['ف','Фа','Фә'],['د','Даль','Дәл'],['ذ','Заль','Зәл'],
+  ['ك','Каф ك','Кәф ك'],['ق','Каф ق','Каф ق'],
+  ['ه','Ха ه','Һә ه'],['ح','Ха ح','Хә ح'],['خ','Хо','Ха'],
+  ['ج','Джим','Җим'],['ع','Айн','Айн'],['غ','Гайн','Гәйн'],
+  ['س','Син','Син'],['ش','Шин','Шин'],['ط','То','Та'],
+  ['ظ','Зо','За'],['ص','Сад','Сад'],['ض','Дад','Дад']
+];
+// Simplified writing routes for the isolated letter. The printed letter above
+// remains the visual authority; these routes show the hand's broad direction.
+const dalRoute=[[[.44,.34],[.54,.45],[.60,.58],[.48,.63],[.35,.62]]];
+const raRoute=[[[.58,.42],[.59,.55],[.53,.68],[.41,.76],[.29,.77]]];
+const haRoute=[[[.69,.37],[.56,.39],[.46,.45],[.39,.52],[.46,.59],[.60,.60],[.59,.70],[.47,.77],[.30,.76]]];
+const aynRoute=[[[.56,.34],[.44,.35],[.40,.43],[.48,.48],[.59,.49],[.50,.54],[.42,.64],[.45,.72],[.57,.75]]];
+const sinRoute=[[[.79,.49],[.76,.59],[.70,.58],[.68,.46],[.65,.58],[.58,.57],[.56,.45],[.53,.58],[.46,.59],[.38,.55],[.31,.59],[.30,.70],[.40,.76],[.54,.75]]];
+const sadRoute=[[[.76,.48],[.75,.38],[.66,.34],[.57,.40],[.58,.52],[.72,.54],[.56,.56],[.39,.54],[.30,.58],[.29,.69],[.39,.76],[.54,.75]]];
+const extraRoutes={
+  'ء':{strokes:[[[.60,.36],[.52,.32],[.46,.38],[.47,.48],[.59,.50]],[[.41,.58],[.63,.58]]],dots:[]},
+  'ي':{strokes:[baStroke],dots:[[.55,.74],[.44,.77]]},
+  'م':{strokes:[[[.60,.43],[.55,.34],[.45,.36],[.41,.45],[.50,.53],[.61,.51],[.62,.43]],[[.56,.54],[.51,.66],[.39,.73],[.28,.71]]],dots:[]},
+  'ل':{strokes:[[[.61,.23],[.61,.39],[.60,.56],[.51,.63],[.37,.64],[.28,.58],[.27,.47]]],dots:[]},
+  'ز':{strokes:raRoute,dots:[[.55,.27]]},
+  'ث':{strokes:[baStroke],dots:[[.43,.31],[.56,.31],[.50,.23]]},
+  'ف':{strokes:[[[.60,.42],[.56,.35],[.49,.35],[.45,.42],[.49,.49],[.57,.49],[.61,.43]],[[.66,.50],[.67,.59],[.56,.63],[.41,.62],[.28,.57]]],dots:[[.54,.25]]},
+  'ذ':{strokes:dalRoute,dots:[[.49,.22]]},
+  'ك':{strokes:[[[.69,.22],[.69,.42],[.60,.53],[.42,.61],[.28,.60]],[[.51,.42],[.60,.46],[.51,.49]]],dots:[]},
+  'ق':{strokes:[[[.62,.41],[.58,.34],[.51,.34],[.47,.42],[.51,.49],[.60,.49],[.63,.42]],[[.68,.51],[.69,.64],[.59,.73],[.43,.75],[.30,.68],[.30,.55]]],dots:[[.53,.22],[.63,.23]]},
+  'ه':{strokes:[[[.61,.43],[.56,.34],[.45,.35],[.40,.45],[.46,.53],[.58,.52],[.64,.45]],[[.58,.54],[.52,.64],[.40,.65],[.33,.58]]],dots:[]},
+  'ح':{strokes:haRoute,dots:[]},
+  'خ':{strokes:haRoute,dots:[[.52,.24]]},
+  'ج':{strokes:haRoute,dots:[[.48,.69]]},
+  'ع':{strokes:aynRoute,dots:[]},
+  'غ':{strokes:aynRoute,dots:[[.53,.24]]},
+  'س':{strokes:sinRoute,dots:[]},
+  'ش':{strokes:sinRoute,dots:[[.45,.28],[.56,.27],[.51,.20]]},
+  'ط':{strokes:[[[.62,.23],[.62,.39],[.62,.54]],[[.69,.54],[.64,.46],[.50,.43],[.38,.50],[.32,.58],[.46,.62],[.65,.60]]],dots:[]},
+  'ظ':{strokes:[[[.62,.23],[.62,.39],[.62,.54]],[[.69,.54],[.64,.46],[.50,.43],[.38,.50],[.32,.58],[.46,.62],[.65,.60]]],dots:[[.52,.29]]},
+  'ص':{strokes:sadRoute,dots:[]},
+  'ض':{strokes:sadRoute,dots:[[.64,.25]]}
+};
+const pilotLetters = new Map(items.letters.map(item=>[item.char,item]));
+items.letters = letterOrder.map(([char,ru,tt])=>{
+  const pilot=pilotLetters.get(char)||{};
+  const route=extraRoutes[char]||{};
+  return {...route,...pilot,char,name:{ru,tt},
+    hint:pilot.hint||{ru:'Посмотрите на образец и напишите букву на линии.',tt:'Үрнәккә карап, хәрефне сызык өстенә языгыз.'},
+    textGuide:pilot.strokes||route.strokes?undefined:char,measure:undefined};
+});
+const alifStroke=[[[.50,.225],[.50,.32],[.50,.42],[.50,.51],[.50,.60]]];
+const alifMarks=[
+  {char:'اَ',name:{ru:'Фатха',tt:'Фәтхә'},hint:{ru:'Напишите алиф и добавьте фатху сверху красным цветом.',tt:'Әлифне языгыз һәм өстенә фәтхәне кызыл төстә куегыз.'},strokes:[...alifStroke,[[.43,.17],[.57,.14]]],dots:[]},
+  {char:'اِ',name:{ru:'Касра',tt:'Кәсрә'},hint:{ru:'Напишите алиф и добавьте касру снизу красным цветом.',tt:'Әлифне языгыз һәм астына кәсрәне кызыл төстә куегыз.'},strokes:[...alifStroke,[[.43,.72],[.57,.69]]],dots:[]},
+  {char:'اُ',name:{ru:'Дамма',tt:'Даммә'},hint:{ru:'Напишите алиф и добавьте дамму сверху красным цветом.',tt:'Әлифне языгыз һәм өстенә даммәне кызыл төстә куегыз.'},strokes:[...alifStroke,[[.49,.15],[.45,.10],[.52,.09],[.57,.14],[.51,.19]]],dots:[]}
+];
+
+const curriculumByLetter=new Map(curriculum.map(entry=>[entry.char,entry]));
+const localName=(ru,tt)=>({ru,tt});
+const stageContent=new Map();
+for(const letter of items.letters){
+  const entry=curriculumByLetter.get(letter.char);
+  if(!entry)throw new Error(`Missing curriculum for ${letter.char}`);
+  const ch=letter.char;
+  let forms;
+  if(entry.hamza){
+    forms=[
+      ['ء','Отдельный знак','Аерым билге','Хамза отдельно.','Хәмзә аерым.'],
+      ['أ','Над алифом','Әлиф өстендә','Хамза над алифом.','Хәмзә әлиф өстендә.'],
+      ['إ','Под алифом','Әлиф астында','Хамза под алифом.','Хәмзә әлиф астында.'],
+      ['ؤ','На вау','Вау өстендә','Хамза на вау.','Хәмзә вау өстендә.'],
+      ['ئ','На йа','Йә өстендә','Хамза на йа.','Хәмзә йә өстендә.']
+    ];
+  }else if(entry.joins){
+    forms=[
+      [ch,'Отдельно','Аерым','Напишите букву отдельно.','Хәрефне аерым языгыз.'],
+      [`${ch}ـ`,'В начале','Башында','Посмотрите на начальную форму и соединение влево.','Баштагы форманы һәм сулга тоташуны карагыз.'],
+      [`ـ${ch}ـ`,'В середине','Уртасында','Сравните соединение с обеих сторон.','Ике якка тоташуны чагыштырыгыз.'],
+      [`ـ${ch}`,'В конце','Ахырында','Напишите конечную форму после предыдущей буквы.','Алдагы хәрефтән соң ахыргы форманы языгыз.']
+    ];
+  }else{
+    forms=[
+      [ch,'Отдельно','Аерым','Напишите букву отдельно.','Хәрефне аерым языгыз.'],
+      [ch,'В начале','Башында','Здесь форма такая же, как у отдельной буквы.','Монда форма аерым хәрефнеке кебек үк.'],
+      [`ـ${ch}`,'В середине','Уртасында','После предыдущей буквы есть соединение; перед следующей — разрыв.','Алдагы хәрефтән тоташа, киләсе хәреф алдыннан өзелә.'],
+      [`ـ${ch}`,'В конце','Ахырында','Соедините с предыдущей буквой и завершите слово.','Алдагы хәрефкә тоташтырып, сүзне тәмамлагыз.']
+    ];
+  }
+  const marks=(entry.hamza?['أَ','إِ','أُ']:[`${ch}َ`,`${ch}ِ`,`${ch}ُ`]).map((value,i)=>({
+    char:value,name:[localName('Фатха','Фәтхә'),localName('Касра','Кәсрә'),localName('Дамма','Даммә')][i],
+    hint:localName(['Поставьте фатху над буквой красным цветом.','Поставьте касру под буквой красным цветом.','Поставьте дамму над буквой красным цветом.'][i],['Хәреф өстенә фәтхәне кызыл төстә куегыз.','Хәреф астына кәсрәне кызыл төстә куегыз.','Хәреф өстенә даммәне кызыл төстә куегыз.'][i]),
+    textGuide:value,
+    ...(ch==='ا'?alifMarks[i]:ch==='ن'?items.marks[i]:{})
+  }));
+  const joined=entry.hamza?['أَنَ','إِنِ','أُمُ']:[`${ch}َ${ch}َ${ch}َ`,`${ch}ِ${ch}ِ${ch}ِ`,`${ch}ُ${ch}ُ${ch}ُ`];
+  stageContent.set(ch,{
+    forms:forms.map(([value,ru,tt,hintRu,hintTt])=>({char:value,name:localName(ru,tt),hint:localName(hintRu,hintTt),textGuide:value})),
+    marks,
+    joinedMarks:joined.map((value,i)=>({char:value,name:localName(['С фатхой','С касрой','С даммой'][i],['Фәтхә белән','Кәсрә белән','Даммә белән'][i]),hint:entry.joins||entry.hamza?localName('Напишите буквы по порядку, затем добавьте красные огласовки.','Хәрефләрне тәртип белән языгыз, аннары кызыл хәрәкәләрне өстәгез.'):localName('Эта буква не соединяется со следующей. Оставляйте между буквами разрыв.','Бу хәреф киләсе хәрефкә тоташмый. Хәрефләр арасын ачык калдырыгыз.'),textGuide:value})),
+    words:entry.words.map((value,i)=>({char:value,name:localName(entry.early?`Сочетание ${i+1}`:`Слово ${i+1}`,entry.early?`Кушылма ${i+1}`:`Сүз ${i+1}`),hint:localName(entry.early?'Первые сочетания готовят к письму слов. Пишите знаки красным.':'Напишите слово справа налево, затем добавьте огласовки красным.',entry.early?'Беренче кушылмалар сүз язарга әзерли. Билгеләрне кызыл белән языгыз.':'Сүзне уңнан сулга языгыз, аннары хәрәкәләрне кызыл белән өстәгез.'),textGuide:value}))
+  });
+}
 const copy={
   ru:{title:'Арабские прописи · Тренажёр арабского письма',description:'Арабские прописи — интерактивный тренажёр письма пальцем и стилусом.',heroKicker:'Интерактивный тренажёр арабского письма',heroTitle:'Арабские<br>прописи',heroDesc:'Посмотрите движение буквы и повторите его пальцем или стилусом. Можно тренироваться столько раз, сколько нужно.',pilotBadge:'Пробный образец',stageNav:'Разделы тренажёра',lettersTab:'Буквы',marksTab:'Огласовки',startHere:'Начните здесь',chooseLetter:'Выберите букву',chooseMark:'Выберите огласовку',letterCount:'7 букв',markCount:'3 огласовки',itemList:'Выбор для письма',letterPosition:(n,total)=>`Буква ${n} из ${total}`,markPosition:(n,total)=>`Огласовка ${n} из ${total}`,boardLabel:'Пишите здесь',canvasLabel:'Поле для письма пальцем или стилусом',demoButton:'Показать движение',guideOff:'Без подсказки',guideOn:'Показать подсказку',clearButton:'Стереть',nextLetter:'Следующая буква',nextMark:'Следующая огласовка',tipTitle:'Учимся постепенно',tipText:'Сначала обведите букву по образцу. Затем скройте подсказку и напишите её самостоятельно. Огласовки можно потренировать отдельно.',footer:'Арабские прописи · Образец для обсуждения',statusStart:'Золотая точка показывает, где начать.',statusFree:'Напишите самостоятельно, ориентируясь на образец сверху.',statusTrace:'Следуйте по точкам.',statusClear:'Поле чистое. Попробуйте написать ещё раз.',statusDemo:'Смотрите направление движения, затем повторите пальцем.',statusDemoDone:'Теперь попробуйте сами. Писать можно сколько угодно раз.',statusDrawing:'Продолжайте движение. Если хотите начать снова, нажмите «Стереть».'},
   tt:{title:'Гарәпчә язу · Гарәп хәрефләрен язу тренажёры',description:'Гарәпчә язу — бармак яки стилус белән язу өчен интерактив тренажёр.',heroKicker:'Гарәп хәрефләрен язу тренажёры',heroTitle:'Гарәпчә<br>язу',heroDesc:'Хәрефнең ничек язылганын карагыз һәм бармак яки стилус белән кабатлагыз. Кирәк кадәр күнегергә мөмкин.',pilotBadge:'Сынау үрнәге',stageNav:'Тренажёр бүлекләре',lettersTab:'Хәрефләр',marksTab:'Хәрәкәләр',startHere:'Моннан башлагыз',chooseLetter:'Хәрефне сайлагыз',chooseMark:'Хәрәкәне сайлагыз',letterCount:'7 хәреф',markCount:'3 хәрәкә',itemList:'Язу өчен сайлау',letterPosition:(n,total)=>`Хәреф ${n} / ${total}`,markPosition:(n,total)=>`Хәрәкә ${n} / ${total}`,boardLabel:'Монда языгыз',canvasLabel:'Бармак яки стилус белән язу кыры',demoButton:'Язуны күрсәтү',guideOff:'Үрнәксез',guideOn:'Үрнәкне күрсәтү',clearButton:'Сөртү',nextLetter:'Киләсе хәреф',nextMark:'Киләсе хәрәкә',tipTitle:'Адымлап өйрәнәбез',tipText:'Башта хәрефне үрнәк буенча языгыз. Аннары үрнәкне яшереп, мөстәкыйль язып карагыз. Хәрәкәләрне аерым күнектерергә мөмкин.',footer:'Гарәпчә язу · Фикер алышу өчен үрнәк',statusStart:'Алтынсу нокта кайдан башларга икәнен күрсәтә.',statusFree:'Өстәге үрнәккә карап, мөстәкыйль язып карагыз.',statusTrace:'Нокталар буенча языгыз.',statusClear:'Язу кыры чистартылды. Тагын бер кат язып карагыз.',statusDemo:'Язу юнәлешен карагыз, аннары бармак белән кабатлагыз.',statusDemoDone:'Хәзер үзегез язып карагыз. Кирәк кадәр кабатларга мөмкин.',statusDrawing:'Язуны дәвам итегез. Яңадан башлау өчен «Сөртү»гә басыгыз.'}
 };
 Object.assign(copy.ru,{
-  heroDesc:'Пишите по клеткам: они помогают сравнить высоту и форму буквы. Затем соединяйте буквы и добавляйте огласовки.',
+  heroDesc:'Выберите букву и напишите её пальцем на светлой доске. Затем переходите к следующим упражнениям.',
   stageNav:'Пять этапов обучения',stage1:'Буква',stage2:'Формы буквы',stage3:'Огласовки',stage4:'Соединяем',stage5:'Слова',
-  gridKey:'Клетка и её части',
+  stage2:'Форма буквы',stage4:'Соединение',letterCount:'29 букв',backToLetters:'← Все буквы',
+  stagePending:'Образцы для этого этапа добавим по книге. Пока откройте этап «Буква» и потренируйтесь писать её на доске.',
   stageTitles:{letters:'Выберите букву',forms:'Одна буква в четырёх формах',marks:'Добавьте огласовку',joinedMarks:'Соедините с огласовками',words:'Напишите слова'},
   stageCounts:{letters:'7 букв',forms:'4 формы + соединение',marks:'3 огласовки',joinedMarks:'3 образца',words:'3 слова'},
   stagePosition:(n,total)=>`Образец ${n} из ${total}`,
   nextItem:'Следующий образец',
-  statusText:'Смотрите на образец. Затем напишите его пальцем по клеткам.',
-  tipText:'Первое упражнение книги показывает форму буквы на клетках. Второе помогает читать её с огласовками. Здесь оба шага перенесены на доску для письма.',
+  statusText:'Посмотрите на образец и напишите его пальцем на линии.',
+  tipText:'Посмотрите на образец, напишите букву пальцем на доске, затем сотрите и повторите без подсказки.',
   sourceNote:'Образцы буквы «Нун»: «Азбука Корана», упражнения 1–2, стр. 15. Слова — стр. 18.'
 });
 Object.assign(copy.tt,{
-  heroDesc:'Шакмаклар буенча языгыз: алар хәрефнең биеклеген һәм формасын чагыштырырга ярдәм итә. Аннары хәрефләрне тоташтырып, хәрәкәләр өстәгез.',
+  heroDesc:'Хәрефне сайлап, аны якты тактага бармак белән языгыз. Аннары киләсе күнегүләргә күчегез.',
   stageNav:'Өйрәнүнең биш этабы',stage1:'Хәреф',stage2:'Хәреф формалары',stage3:'Хәрәкәләр',stage4:'Тоташтыру',stage5:'Сүзләр',
-  gridKey:'Шакмак һәм аның өлешләре',
+  stage2:'Хәреф формасы',letterCount:'29 хәреф',backToLetters:'← Барлык хәрефләр',
+  stagePending:'Бу этапның үрнәкләрен китап буенча өстәрбез. Әлегә «Хәреф» этабын ачып, аны тактада язып карагыз.',
   stageTitles:{letters:'Хәрефне сайлагыз',forms:'Бер хәрефнең дүрт формасы',marks:'Хәрәкә өстәгез',joinedMarks:'Хәрәкәләр белән тоташтырыгыз',words:'Сүзләр языгыз'},
   stageCounts:{letters:'7 хәреф',forms:'4 форма + тоташтыру',marks:'3 хәрәкә',joinedMarks:'3 үрнәк',words:'3 сүз'},
   stagePosition:(n,total)=>`Үрнәк ${n} / ${total}`,
   nextItem:'Киләсе үрнәк',
-  statusText:'Үрнәккә карагыз. Аннары шакмаклар буенча бармак белән языгыз.',
-  tipText:'Китапның беренче күнегүендә хәреф формасы шакмакларда күрсәтелә. Икенче күнегү хәрәкәләр белән укырга өйрәтә. Монда ике адым да язу тактасына күчерелгән.',
+  statusText:'Үрнәккә карап, аны сызык өстенә бармак белән языгыз.',
+  tipText:'Үрнәккә карагыз, хәрефне тактага бармак белән языгыз, аннары сөртеп үрнәксез кабатлагыз.',
   sourceNote:'«Нун» хәрефе үрнәкләре: «Коръән әлифбасы», 1–2 нче күнегүләр, 15 нче бит. Сүзләр — 18 нче бит.'
 });
+copy.ru.demoPending='Показать образец';
+copy.tt.demoPending='Үрнәкне күрсәтү';
+Object.assign(copy.ru,{inkColorLabel:'Цвет письма',inkBase:'Буква',inkMark:'Огласовка'});
+Object.assign(copy.tt,{inkColorLabel:'Язу төсе',inkBase:'Хәреф',inkMark:'Хәрәкә'});
+Object.assign(copy.ru,{
+  coverLine:'От первой буквы до коротких слов — пишите пальцем в удобном для вас темпе.',
+  openIntro:'Как пользоваться тренажёром',introKicker:'Перед первой буквой',introTitle:'Как заниматься',
+  introLead:'В каждой букве пять этапов. Открывайте их по порядку и пишите пальцем на белой доске.',
+  introStep1:'Буква — рассмотрите её и напишите отдельно.',
+  introStep2:'Форма буквы — посмотрите её место в слове. Некоторые буквы не соединяются со следующей.',
+  introStep3:'Огласовки — поставьте знаки над буквой или под ней.',
+  introStep4:'Соединение — потренируйтесь писать буквы вместе.',
+  introStep5:'Слова — начните с коротких сочетаний, затем пишите слова из азбуки.',
+  boardIntroTitle:'Как пользоваться доской',
+  boardIntroText:'Пишите пальцем на белом поле. Если вам удобнее проводить тонкие линии, можно использовать стилус. «Стереть» очищает доску, а «Без подсказки» скрывает образец.',
+  openAlphabet:'Перейти к буквам',backToIntro:'← Введение',
+  alphabetTitle:'29 букв',alphabetDesc:'Выберите букву из списка и откройте её упражнения.',
+  heroActions:{cover:'Начать',intro:'К 29 буквам',alphabet:'Выбрать букву',letter:'К пяти этапам'}
+});
+Object.assign(copy.tt,{
+  coverLine:'Беренче хәрефтән кыска сүзләргә кадәр — үзегезгә уңайлы темпта бармак белән языгыз.',
+  openIntro:'Тренажёр белән ничек эшләргә',introKicker:'Беренче хәреф алдыннан',introTitle:'Ничек күнегергә',
+  introLead:'Һәр хәрефтә биш этап бар. Аларны тәртип белән ачып, ак тактада бармак белән языгыз.',
+  introStep1:'Хәреф — аны карагыз һәм аерым языгыз.',
+  introStep2:'Хәреф формасы — сүздәге урынын карагыз. Кайбер хәрефләр киләсе хәрефкә тоташмый.',
+  introStep3:'Хәрәкәләр — билгеләрне хәрефнең өстенә яки астына куегыз.',
+  introStep4:'Тоташтыру — хәрефләрне бергә язып күнегегез.',
+  introStep5:'Сүзләр — башта кыска кушылмаларны, аннары әлифбадагы сүзләрне языгыз.',
+  boardIntroTitle:'Такта белән ничек эшләргә',
+  boardIntroText:'Ак кырга бармак белән языгыз. Нечкәрәк сызыклар язу уңайлырак булса, стилус кулланырга мөмкин. «Сөртү» тактаны чистарта, ә «Үрнәксез» үрнәкне яшерә.',
+  openAlphabet:'Хәрефләргә күчү',backToIntro:'← Кереш',
+  alphabetTitle:'29 хәреф',alphabetDesc:'Исемлектән хәрефне сайлап, аның күнегүләрен ачыгыз.',
+  heroActions:{cover:'Башлау',intro:'29 хәрефкә күчү',alphabet:'Хәрефне сайлау',letter:'Биш этапка күчү'}
+});
+copy.ru.footer='Арабские прописи · По материалам «Азбуки Корана»';
+copy.tt.footer='Гарәпчә язу · «Коръән әлифбасы» материаллары буенча';
 
 const els = {
   langRu:document.getElementById('langRu'),langTt:document.getElementById('langTt'),
+  heroAction:document.getElementById('heroAction'),
+  coverView:document.getElementById('coverView'),introView:document.getElementById('introView'),
+  alphabetView:document.getElementById('alphabetView'),letterView:document.getElementById('letterView'),
+  openAlphabet:document.getElementById('openAlphabet'),
+  backToIntro:document.getElementById('backToIntro'),
+  backToLetters:document.getElementById('backToLetters'),stageNotice:document.getElementById('stageNotice'),
+  practice:document.querySelector('.practice'),
   stageNav:document.getElementById('stageNav'),
   stageButtons:[...document.querySelectorAll('[data-stage]')],
   pickerTitle:document.getElementById('pickerTitle'),pickerCount:document.getElementById('pickerCount'),
   itemList:document.getElementById('itemList'),practiceEyebrow:document.getElementById('practiceEyebrow'),
   practiceTitle:document.getElementById('practiceTitle'),practiceHint:document.getElementById('practiceHint'),
   sampleChar:document.getElementById('sampleChar'),board:document.getElementById('board'),
-  textGuide:document.getElementById('textGuide'),measureNote:document.getElementById('measureNote'),
+  textGuide:document.getElementById('textGuide'),
   guide:document.getElementById('guide'),canvas:document.getElementById('inkCanvas'),
-  status:document.getElementById('status'),demo:document.getElementById('showDemo'),
+  status:document.getElementById('status'),demo:document.getElementById('showDemo'),bookRef:document.getElementById('bookRef'),
   toggleGuide:document.getElementById('toggleGuide'),clear:document.getElementById('clearInk'),
-  next:document.getElementById('nextItem')
+  inkColors:document.getElementById('inkColors'),inkButtons:[...document.querySelectorAll('[data-ink]')],
+  next:document.getElementById('nextItem'),nextLetterAfterWords:document.getElementById('nextLetterAfterWords')
 };
 function initialLanguage(){
   const requested=new URLSearchParams(location.search).get('lang');
   if(requested==='ru'||requested==='tt')return requested;
   try{return localStorage.getItem('arabic-copybook-lang')==='tt'?'tt':'ru'}catch{return 'ru'}
 }
-const state={lang:initialLanguage(),stage:'letters',index:5,showGuide:true,strokes:[],active:null,demoToken:0,animation:null};
+const state={lang:initialLanguage(),view:'cover',letterIndex:0,stage:'letters',index:0,showGuide:true,inkColor:'base',strokes:[],active:null,demoToken:0,animation:null};
 const ctx=els.canvas.getContext('2d');
 const svgNS='http://www.w3.org/2000/svg';
-const activeItem=()=>items[state.stage][state.index];
+const activeLetter=()=>items.letters[state.letterIndex];
+const activeStageItems=()=>state.stage==='letters'?items.letters:stageContent.get(activeLetter().char)[state.stage];
+const activeItem=()=>state.stage==='letters'?activeLetter():activeStageItems()[state.index];
 const t=()=>copy[state.lang];
 
 function renderStatic(){
@@ -93,14 +246,34 @@ function renderStatic(){
   document.documentElement.lang=state.lang;
   document.title=words.title;
   document.querySelector('meta[name="description"]').content=words.description;
-  document.getElementById('heroTitle').innerHTML=words.heroTitle;
+  const heroTitle=document.getElementById('heroTitle');
+  if(state.view==='cover')heroTitle.innerHTML=words.heroTitle;
+  else if(state.view==='intro')heroTitle.textContent=words.introTitle;
+  else if(state.view==='alphabet')heroTitle.textContent=words.alphabetTitle;
+  else heroTitle.textContent=activeLetter().name[state.lang];
   document.querySelectorAll('[data-i18n]').forEach(node=>{node.textContent=words[node.dataset.i18n]});
+  const heroKicker=document.querySelector('.hero-kicker');
+  heroKicker.textContent=words.heroKicker;
+  heroKicker.hidden=state.view==='letter';
+  const heroDesc=document.querySelector('.hero-desc');
+  heroDesc.textContent=state.view==='cover'?words.heroDesc:state.view==='intro'?words.introLead:state.view==='alphabet'?words.alphabetDesc:activeLetter().hint[state.lang];
+  heroDesc.hidden=state.view==='letter';
+  const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');arrow.textContent=state.view==='cover'||state.view==='intro'?'→':'↓';
+  els.heroAction.replaceChildren(document.createTextNode(words.heroActions[state.view]+' '),arrow);
+  const isLetter=state.view==='letter';
+  document.querySelector('.hero').classList.toggle('letter-hero',isLetter);
+  els.heroAction.hidden=isLetter;
+  els.stageNav.hidden=!isLetter;
+  els.backToLetters.hidden=!isLetter;
+  document.querySelector('.pilot-badge').hidden=true;
+  els.backToLetters.textContent=words.backToLetters;
   els.langRu.classList.toggle('active',state.lang==='ru');
   els.langTt.classList.toggle('active',state.lang==='tt');
   els.langRu.setAttribute('aria-pressed',String(state.lang==='ru'));
   els.langTt.setAttribute('aria-pressed',String(state.lang==='tt'));
   document.querySelector('.language-switch').setAttribute('aria-label',state.lang==='ru'?'Язык интерфейса':'Интерфейс теле');
   els.stageNav.setAttribute('aria-label',words.stageNav);
+  els.inkColors.setAttribute('aria-label',words.inkColorLabel);
   els.itemList.setAttribute('aria-label',words.itemList);
   els.canvas.setAttribute('aria-label',words.canvasLabel);
 }
@@ -112,8 +285,8 @@ function svg(tag,attributes={}){
 }
 function boardPoint([x,y]){
   const rect=els.board.getBoundingClientRect();
-  const cell=56;
-  return [rect.width/2+(x-.5)*4*cell,rect.height*.6+(y-.6)*4*cell];
+  const scale=224;
+  return [rect.width/2+(x-.5)*scale,rect.height*.6+(y-.6)*scale];
 }
 function pathData(points){
   const p=points.map(boardPoint);
@@ -139,64 +312,83 @@ function drawGuide(){
   const rect=els.board.getBoundingClientRect();
   els.guide.setAttribute('viewBox',`0 0 ${rect.width} ${rect.height}`);
   const item=activeItem();
-  for(const points of item.strokes||[]){
-    els.guide.append(svg('path',{d:pathData(points),class:'trace'}));
+  for(const [index,points] of (item.strokes||[]).entries()){
+    const isMark=state.stage==='marks'&&index>0;
+    els.guide.append(svg('path',{d:pathData(points),class:isMark?'trace mark-trace':'trace'}));
     const [x,y]=boardPoint(points[0]);
-    els.guide.append(svg('circle',{cx:x,cy:y,r:7,class:'start-ring'}));
-    els.guide.append(svg('circle',{cx:x,cy:y,r:2.5,class:'start-core'}));
+    els.guide.append(svg('circle',{cx:x,cy:y,r:7,class:isMark?'start-ring mark-start':'start-ring'}));
+    els.guide.append(svg('circle',{cx:x,cy:y,r:2.5,class:isMark?'start-core mark-start':'start-core'}));
   }
   for(const point of item.dots||[]){const [x,y]=boardPoint(point);els.guide.append(svg('circle',{cx:x,cy:y,r:5,class:'dot'}))}
 }
 function renderChoices(){
   els.itemList.replaceChildren();
-  items[state.stage].forEach((item,index)=>{
+  items.letters.forEach((item,index)=>{
     const button=document.createElement('button');
     button.type='button';
-    button.className='item'+(index===state.index?' active':'');
-    button.setAttribute('aria-pressed',String(index===state.index));
+    button.className='item';
     button.setAttribute('aria-label',`${item.name[state.lang]}: ${item.char}`);
+    const number=document.createElement('span');
+    number.className='item-number';number.textContent=String(index+1).padStart(2,'0');
     const glyph=document.createElement('span');
     glyph.className='glyph';glyph.lang='ar';glyph.dir='rtl';glyph.textContent=item.char;
     const name=document.createElement('span');
     name.className='item-name';name.textContent=item.name[state.lang];
-    button.append(glyph,name);
-    button.addEventListener('click',()=>selectItem(index));
+    const arrow=document.createElement('span');
+    arrow.className='item-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='›';
+    button.append(number,glyph,name,arrow);
+    button.addEventListener('click',()=>openLetter(index));
     els.itemList.append(button);
   });
-  const active=els.itemList.querySelector('.active');
-  if(active){
-    requestAnimationFrame(()=>{
-      const first=els.itemList.firstElementChild;
-      if(first)els.itemList.scrollLeft=active.offsetLeft-first.offsetLeft-(els.itemList.clientWidth-active.clientWidth)/2;
-    });
-  }
 }
 function render(resetInk=true){
   renderStatic();
+  els.coverView.hidden=state.view!=='cover';
+  els.introView.hidden=state.view!=='intro';
+  els.alphabetView.hidden=state.view!=='alphabet';
+  els.letterView.hidden=state.view!=='letter';
+  if(state.view==='alphabet'){
+    els.pickerTitle.textContent=t().chooseLetter;
+    els.pickerCount.textContent=t().letterCount;
+    renderChoices();
+    clearDemo();
+    return;
+  }
+  if(state.view!=='letter'){clearDemo();return}
   els.stageButtons.forEach(button=>{
     const active=button.dataset.stage===state.stage;
     button.classList.toggle('active',active);
     button.setAttribute('aria-current',active?'page':'false');
   });
-  els.pickerTitle.textContent=t().stageTitles[state.stage];
-  els.pickerCount.textContent=t().stageCounts[state.stage];
-  els.practiceEyebrow.textContent=t().stagePosition(state.index+1,items[state.stage].length);
+  els.stageNotice.hidden=true;
+  els.practice.hidden=false;
+  els.practiceEyebrow.textContent=t().stagePosition(state.index+1,activeStageItems().length);
   const item=activeItem();
   els.practiceTitle.textContent=item.name[state.lang];
   els.practiceHint.textContent=item.hint[state.lang];
+  const entry=curriculumByLetter.get(activeLetter().char);
+  els.bookRef.textContent=state.lang==='ru'?`«Азбука Корана», с. ${entry.pages}.`:`«Коръән әлифбасы», ${entry.pages} нче битләр.`;
   els.sampleChar.textContent=item.char;
   els.sampleChar.setAttribute('aria-label',item.name[state.lang]);
-  els.next.textContent=t().nextItem;
+  els.next.textContent=state.stage==='letters'?t().nextLetter:t().nextItem;
+  els.nextLetterAfterWords.hidden=state.stage!=='words';
+  els.nextLetterAfterWords.textContent=state.letterIndex===items.letters.length-1?(state.lang==='ru'?'Ко всем буквам':'Барлык хәрефләргә'):`${t().nextLetter} →`;
   els.textGuide.textContent=item.textGuide||'';
-  els.measureNote.textContent=item.measure?.[state.lang]||((state.stage!=='letters')?t().sourceNote:'');
-  els.demo.hidden=!item.strokes;
+  els.board.classList.toggle('stage-word',state.stage==='words'||state.stage==='joinedMarks');
+  els.sampleChar.classList.toggle('sample-long',state.stage==='words'||state.stage==='joinedMarks');
+  els.demo.disabled=false;
+  els.demo.querySelector('[data-i18n="demoButton"]').textContent=item.strokes?t().demoButton:t().demoPending;
+  els.demo.title='';
+  els.inkColors.hidden=!['marks','joinedMarks','words'].includes(state.stage);
+  els.inkButtons.forEach(button=>{const active=button.dataset.ink===state.inkColor;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});
   els.board.classList.toggle('hide-guide',!state.showGuide);
   els.toggleGuide.textContent=state.showGuide?t().guideOff:t().guideOn;
   els.status.textContent=state.showGuide?(item.strokes?t().statusStart:t().statusText):t().statusFree;
-  renderChoices();drawGuide();if(resetInk)clearInk(false);else redrawInk();
+  drawGuide();if(resetInk)clearInk(false);else redrawInk();
 }
-function selectItem(index){state.index=index;render()}
-function setStage(stage){if(state.stage===stage)return;state.stage=stage;state.index=stage==='letters'?5:0;state.showGuide=true;render()}
+function openLetter(index){state.letterIndex=index;state.view='letter';state.stage='letters';state.index=index;state.showGuide=true;state.inkColor='base';render();resizeCanvas();window.scrollTo({top:0,behavior:'smooth'})}
+function selectItem(index){state.index=index;state.inkColor='base';render()}
+function setStage(stage){if(state.stage===stage)return;state.stage=stage;state.index=stage==='letters'?state.letterIndex:0;state.showGuide=true;state.inkColor='base';render();if(!els.practice.hidden)resizeCanvas()}
 function setLanguage(lang){
   if(state.lang===lang)return;
   state.lang=lang;
@@ -220,13 +412,16 @@ function pointFromEvent(event){
 function redrawInk(){
   const rect=els.canvas.getBoundingClientRect();
   ctx.clearRect(0,0,rect.width,rect.height);
-  ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=7;ctx.strokeStyle='#126460';ctx.fillStyle='#126460';
+  ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=7;
   for(const stroke of [...state.strokes,...(state.active?[state.active]:[])]){
-    if(!stroke.length)continue;
+    const points=stroke.points;
+    if(!points.length)continue;
+    ctx.strokeStyle=stroke.color==='mark'?'#ce3e3e':'#126460';
+    ctx.fillStyle=ctx.strokeStyle;
     ctx.beginPath();
-    ctx.moveTo(stroke[0].x*rect.width,stroke[0].y*rect.height);
-    if(stroke.length===1){ctx.arc(stroke[0].x*rect.width,stroke[0].y*rect.height,3.5,0,Math.PI*2);ctx.fill();continue}
-    for(const pt of stroke.slice(1))ctx.lineTo(pt.x*rect.width,pt.y*rect.height);
+    ctx.moveTo(points[0].x*rect.width,points[0].y*rect.height);
+    if(points.length===1){ctx.arc(points[0].x*rect.width,points[0].y*rect.height,3.5,0,Math.PI*2);ctx.fill();continue}
+    for(const pt of points.slice(1))ctx.lineTo(pt.x*rect.width,pt.y*rect.height);
     ctx.stroke();
   }
 }
@@ -235,14 +430,24 @@ function clearInk(updateStatus=true){
   if(updateStatus)els.status.textContent=t().statusClear;
 }
 async function showDemo(){
+  if(!activeItem().strokes){
+    state.showGuide=true;
+    els.board.classList.remove('hide-guide');
+    els.toggleGuide.textContent=t().guideOff;
+    els.textGuide.classList.remove('guide-flash');
+    void els.textGuide.offsetWidth;
+    els.textGuide.classList.add('guide-flash');
+    els.status.textContent=state.lang==='ru'?'Сравните образец с тем, что написали на доске.':'Үрнәкне тактада язганыгыз белән чагыштырыгыз.';
+    return;
+  }
   clearDemo();
   const token=state.demoToken;
   state.showGuide=true;els.board.classList.remove('hide-guide');
   els.toggleGuide.textContent=t().guideOff;
   els.status.textContent=t().statusDemo;
-  for(const points of activeItem().strokes||[]){
+  for(const [index,points] of (activeItem().strokes||[]).entries()){
     if(token!==state.demoToken)return;
-    const path=svg('path',{d:pathData(points),class:'demo-line'});
+    const path=svg('path',{d:pathData(points),class:state.stage==='marks'&&index>0?'demo-line mark-demo':'demo-line'});
     els.guide.append(path);
     const length=path.getTotalLength();
     path.style.strokeDasharray=String(length);
@@ -259,20 +464,30 @@ async function showDemo(){
 els.canvas.addEventListener('pointerdown',event=>{
   clearDemo();
   els.canvas.setPointerCapture(event.pointerId);
-  state.active=[pointFromEvent(event)];
+  state.active={points:[pointFromEvent(event)],color:state.inkColor};
   redrawInk();
   els.status.textContent=t().statusDrawing;
 });
 els.canvas.addEventListener('pointermove',event=>{
   if(!state.active)return;
   const point=pointFromEvent(event);
-  const last=state.active[state.active.length-1];
-  if(Math.hypot(point.x-last.x,point.y-last.y)>.002){state.active.push(point);redrawInk()}
+  const points=state.active.points;
+  const last=points[points.length-1];
+  if(Math.hypot(point.x-last.x,point.y-last.y)>.002){points.push(point);redrawInk()}
 });
 function endStroke(){if(!state.active)return;state.strokes.push(state.active);state.active=null;redrawInk()}
 els.canvas.addEventListener('pointerup',endStroke);
 els.canvas.addEventListener('pointercancel',endStroke);
 els.stageButtons.forEach(button=>button.addEventListener('click',()=>setStage(button.dataset.stage)));
+function goTo(view){state.view=view;render();window.scrollTo({top:0,behavior:'smooth'})}
+els.heroAction.addEventListener('click',()=>{
+  if(state.view==='cover')goTo('intro');
+  else if(state.view==='intro')goTo('alphabet');
+  else (state.view==='alphabet'?els.pickerTitle:els.stageNav).scrollIntoView({behavior:'smooth',block:'start'});
+});
+els.openAlphabet.addEventListener('click',()=>goTo('alphabet'));
+els.backToIntro.addEventListener('click',()=>goTo('intro'));
+els.backToLetters.addEventListener('click',()=>goTo('alphabet'));
 els.langRu.addEventListener('click',()=>setLanguage('ru'));
 els.langTt.addEventListener('click',()=>setLanguage('tt'));
 els.demo.addEventListener('click',showDemo);
@@ -283,6 +498,17 @@ els.toggleGuide.addEventListener('click',()=>{
   els.status.textContent=state.showGuide?t().statusTrace:t().statusFree;
 });
 els.clear.addEventListener('click',()=>clearInk());
-els.next.addEventListener('click',()=>selectItem((state.index+1)%items[state.stage].length));
+els.inkButtons.forEach(button=>button.addEventListener('click',()=>{
+  state.inkColor=button.dataset.ink;
+  els.inkButtons.forEach(option=>{const active=option===button;option.classList.toggle('active',active);option.setAttribute('aria-pressed',String(active))});
+}));
+els.next.addEventListener('click',()=>{
+  if(state.stage==='letters')openLetter((state.letterIndex+1)%items.letters.length);
+  else selectItem((state.index+1)%activeStageItems().length);
+});
+els.nextLetterAfterWords.addEventListener('click',()=>{
+  if(state.letterIndex===items.letters.length-1)goTo('alphabet');
+  else openLetter(state.letterIndex+1);
+});
 window.addEventListener('resize',resizeCanvas);
 render();resizeCanvas();

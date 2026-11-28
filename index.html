@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d4944">
+  <meta name="theme-color" content="#113d3a">
   <meta name="description" content="Арабские прописи — интерактивный тренажёр письма пальцем и стилусом.">
   <title>Арабские прописи · Тренажёр арабского письма</title>
-  <link rel="stylesheet" href="style.css?v=20261127-grid3">
-  <script defer src="app.js?v=20261127-grid3"></script>
+  <link rel="stylesheet" href="style.css?v=20261128-full29">
+  <script defer src="curriculum.js?v=20261128-full29"></script>
+  <script defer src="app.js?v=20261128-full29"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -19,32 +20,58 @@
           <button id="langTt" type="button" class="language-button" aria-pressed="false">Татарча</button>
         </div>
       </div>
+      <button id="backToLetters" class="hero-back" type="button" hidden>← Все буквы</button>
       <p class="hero-kicker" data-i18n="heroKicker">Интерактивный тренажёр арабского письма</p>
       <h1 id="heroTitle">Арабские<br>прописи</h1>
-      <p class="hero-desc" data-i18n="heroDesc">Посмотрите движение буквы и повторите его пальцем или стилусом. Можно тренироваться столько раз, сколько нужно.</p>
+      <p class="hero-desc" data-i18n="heroDesc">Выберите букву и потренируйтесь писать её пальцем или стилусом.</p>
+      <nav id="stageNav" class="stage-tabs" aria-label="Пять этапов обучения" hidden>
+        <button type="button" class="stage-tab active" data-stage="letters" aria-current="page"><span class="stage-number">01</span><span data-i18n="stage1">Буква</span></button>
+        <button type="button" class="stage-tab" data-stage="forms"><span class="stage-number">02</span><span data-i18n="stage2">Форма буквы</span></button>
+        <button type="button" class="stage-tab" data-stage="marks"><span class="stage-number">03</span><span data-i18n="stage3">Огласовки</span></button>
+        <button type="button" class="stage-tab" data-stage="joinedMarks"><span class="stage-number">04</span><span data-i18n="stage4">Соединение</span></button>
+        <button type="button" class="stage-tab" data-stage="words"><span class="stage-number">05</span><span data-i18n="stage5">Слова</span></button>
+      </nav>
+      <button id="heroAction" class="hero-action" type="button">Начать <span aria-hidden="true">→</span></button>
       <span class="pilot-badge" data-i18n="pilotBadge">Пробный образец</span>
       <div class="hero-pattern" aria-hidden="true">۞ ۞ ۞</div>
     </header>
 
     <main>
-      <nav id="stageNav" class="stage-tabs" aria-label="Пять этапов обучения">
-        <button type="button" class="stage-tab active" data-stage="letters" aria-current="page"><span class="stage-number">01</span><span data-i18n="stage1">Буква</span></button>
-        <button type="button" class="stage-tab" data-stage="forms"><span class="stage-number">02</span><span data-i18n="stage2">Формы буквы</span></button>
-        <button type="button" class="stage-tab" data-stage="marks"><span class="stage-number">03</span><span data-i18n="stage3">Огласовки</span></button>
-        <button type="button" class="stage-tab" data-stage="joinedMarks"><span class="stage-number">04</span><span data-i18n="stage4">Соединяем</span></button>
-        <button type="button" class="stage-tab" data-stage="words"><span class="stage-number">05</span><span data-i18n="stage5">Слова</span></button>
-      </nav>
+      <section id="coverView" class="cover-entry">
+        <p data-i18n="coverLine">Буквы, формы, огласовки и первые слова — в одном тренажёре.</p>
+      </section>
 
+      <section id="introView" class="intro-view" hidden>
+        <p class="eyebrow" data-i18n="introKicker">Перед первой буквой</p>
+        <h2 data-i18n="introTitle">Как заниматься</h2>
+        <p data-i18n="introLead">Выберите букву, откройте нужный этап и повторите образец пальцем на белой доске.</p>
+        <ol class="intro-steps">
+          <li data-i18n="introStep1">Буква — рассмотрите её и напишите отдельно.</li>
+          <li data-i18n="introStep2">Форма буквы — посмотрите, как она выглядит в слове.</li>
+          <li data-i18n="introStep3">Огласовки — добавьте знаки к букве.</li>
+          <li data-i18n="introStep4">Соединение — пишите буквы вместе.</li>
+          <li data-i18n="introStep5">Слова — потренируйтесь на коротких словах из азбуки.</li>
+        </ol>
+        <div class="intro-board-note"><strong data-i18n="boardIntroTitle">Как пользоваться доской</strong><p data-i18n="boardIntroText">Пишите пальцем или стилусом на белом поле. Тонкая линия помогает держать строку. Кнопка «Стереть» очищает доску, а «Без подсказки» скрывает образец.</p></div>
+        <button id="openAlphabet" type="button" class="button button-primary" data-i18n="openAlphabet">Перейти к буквам</button>
+      </section>
+
+      <div id="alphabetView" hidden>
+      <button id="backToIntro" class="back-link" type="button" data-i18n="backToIntro">← Введение</button>
       <section class="picker" aria-labelledby="pickerTitle">
         <div class="section-heading">
           <div>
             <p class="eyebrow" data-i18n="startHere">Начните здесь</p>
             <h2 id="pickerTitle">Выберите букву</h2>
           </div>
-          <span id="pickerCount" class="count">7 букв</span>
+          <span id="pickerCount" class="count">29 букв</span>
         </div>
         <div id="itemList" class="item-list" role="group" aria-label="Выбор для письма"></div>
       </section>
+      </div>
+
+      <div id="letterView" hidden>
+      <section id="stageNotice" class="stage-notice" hidden aria-live="polite"></section>
 
       <section class="practice" aria-labelledby="practiceTitle">
         <div class="practice-heading">
@@ -52,35 +79,37 @@
             <p id="practiceEyebrow" class="eyebrow">Буква 1 из 7</p>
             <h2 id="practiceTitle">Алиф</h2>
             <p id="practiceHint" class="practice-hint">Ведите сверху вниз.</p>
+            <p id="bookRef" class="book-ref"></p>
           </div>
           <div id="sampleChar" class="sample-char" lang="ar" dir="rtl" aria-label="Алиф">ا</div>
         </div>
 
-        <div class="grid-key"><span data-i18n="gridKey">Клетка для письма</span><span class="grid-key-mark">1</span><span class="grid-key-mark half">½</span><span class="grid-key-mark quarter">¼</span></div>
+        <div class="board-tools" aria-label="Управление доской">
+          <button id="showDemo" type="button" class="button button-primary"><span aria-hidden="true">◉</span> <span data-i18n="demoButton">Показать движение</span></button>
+          <button id="toggleGuide" type="button" class="button button-secondary">Без подсказки</button>
+          <button id="clearInk" type="button" class="button button-secondary" data-i18n="clearButton">Стереть</button>
+        </div>
+        <div id="inkColors" class="ink-colors" role="group" aria-label="Цвет письма" hidden>
+          <span class="ink-colors-label" data-i18n="inkColorLabel">Цвет письма</span>
+          <button type="button" class="ink-color active" data-ink="base" aria-pressed="true"><span class="ink-swatch ink-swatch-base" aria-hidden="true"></span><span data-i18n="inkBase">Буква</span></button>
+          <button type="button" class="ink-color" data-ink="mark" aria-pressed="false"><span class="ink-swatch ink-swatch-mark" aria-hidden="true"></span><span data-i18n="inkMark">Огласовка</span></button>
+        </div>
+
         <div id="board" class="board">
           <div class="board-label" data-i18n="boardLabel">Пишите здесь</div>
           <div id="textGuide" class="text-guide" lang="ar" dir="rtl" aria-hidden="true"></div>
           <svg id="guide" class="guide" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
           <canvas id="inkCanvas" aria-label="Поле для письма пальцем или стилусом"></canvas>
         </div>
-        <p id="measureNote" class="measure-note"></p>
         <p id="status" class="status" aria-live="polite">Золотая точка показывает, где начать.</p>
 
         <div class="actions">
-          <button id="showDemo" type="button" class="button button-primary"><span aria-hidden="true">◉</span> <span data-i18n="demoButton">Показать движение</span></button>
-          <button id="toggleGuide" type="button" class="button button-secondary">Без подсказки</button>
-          <button id="clearInk" type="button" class="button button-secondary" data-i18n="clearButton">Стереть</button>
           <button id="nextItem" type="button" class="button button-next">Следующая буква</button>
+          <button id="nextLetterAfterWords" type="button" class="button button-secondary" hidden>Следующая буква →</button>
         </div>
       </section>
 
-      <aside class="tip">
-        <div class="tip-icon" aria-hidden="true">✦</div>
-        <div>
-          <h2 data-i18n="tipTitle">Учимся постепенно</h2>
-          <p data-i18n="tipText">Сначала обведите букву по образцу. Затем скройте подсказку и напишите её самостоятельно. Огласовки можно потренировать отдельно.</p>
-        </div>
-      </aside>
+      </div>
     </main>
     <footer data-i18n="footer">Арабские прописи · Образец для обсуждения</footer>
   </div>
