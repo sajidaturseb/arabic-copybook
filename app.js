@@ -205,6 +205,8 @@ Object.assign(copy.tt,{
 });
 copy.ru.footer='Арабские прописи · По материалам «Азбуки Корана»';
 copy.tt.footer='Гарәпчә язу · «Коръән әлифбасы» материаллары буенча';
+copy.ru.coverBookNote='Интерактивный тренажёр к книге «Азбука Корана»';
+copy.tt.coverBookNote='«Коръән әлифбасы» китабы өчен интерактив тренажёр';
 
 const els = {
   langRu:document.getElementById('langRu'),langTt:document.getElementById('langTt'),
@@ -255,6 +257,8 @@ function renderStatic(){
   else if(state.view==='alphabet')heroTitle.textContent=words.alphabetTitle;
   else heroTitle.textContent=activeLetter().name[state.lang];
   document.querySelectorAll('[data-i18n]').forEach(node=>{node.textContent=words[node.dataset.i18n]});
+  document.querySelector('.app-shell').classList.toggle('cover-page',state.view==='cover');
+  document.querySelector('footer').textContent=state.view==='cover'?words.coverBookNote:words.footer;
   const heroKicker=document.querySelector('.hero-kicker');
   heroKicker.textContent=words.heroKicker;
   heroKicker.hidden=state.view==='letter';
