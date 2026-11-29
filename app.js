@@ -319,6 +319,23 @@ function fitGuide(){
   if(state.view!=='letter'||state.stage==='words')return;
   const glyph=els.textGuide.querySelector('.glyph-model');
   if(!glyph)return;
+  if(state.stage!=='letters'){
+    const guideSvg=els.textGuide.querySelector('.glyph-svg');
+    const rect=guideSvg.getBoundingClientRect();
+    guideSvg.setAttribute('viewBox',`0 0 ${rect.width} ${rect.height}`);
+    glyph.setAttribute('x',rect.width/2);
+    glyph.setAttribute('y',rect.height*.61);
+    let low=1,high=300;
+    for(let i=0;i<15;i++){
+      const size=(low+high)/2;
+      glyph.style.fontSize=`${size}px`;
+      const box=glyph.getBBox();
+      if(box.x>=14&&box.x+box.width<=rect.width-14&&box.y>=44&&box.y+box.height<=rect.height-18)low=size;
+      else high=size;
+    }
+    glyph.style.fontSize=`${low}px`;
+    return;
+  }
   glyph.style.fontSize='300px';
   const glyphRect=glyph.getBoundingClientRect();
   const boardRect=els.board.getBoundingClientRect();
@@ -409,10 +426,18 @@ function render(resetInk=true){
       return row;
     }));
   }else{
-    const glyph=document.createElement('span');
-    glyph.className='glyph-model';
-    glyph.textContent=item.char;
-    els.textGuide.replaceChildren(glyph);
+    if(state.stage==='letters'){
+      const glyph=document.createElement('span');
+      glyph.className='glyph-model';
+      glyph.textContent=item.char;
+      els.textGuide.replaceChildren(glyph);
+    }else{
+      const guideSvg=svg('svg',{class:'glyph-svg','aria-hidden':'true'});
+      const glyph=svg('text',{class:'glyph-model',lang:'ar',direction:'rtl','text-anchor':'middle'});
+      glyph.textContent=item.char;
+      guideSvg.append(glyph);
+      els.textGuide.replaceChildren(guideSvg);
+    }
   }
   els.board.classList.toggle('stage-word',wordStage||state.stage==='joinedMarks');
   els.board.classList.toggle('stage-words',wordStage);
