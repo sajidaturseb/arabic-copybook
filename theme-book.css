@@ -1,0 +1,97 @@
+/* Colours sampled from the cover of "Тәҗвид. 2-нче китап". */
+:root{
+  --teal:#236d6b;
+  --teal-dark:#124b4b;
+  --ink:#164446;
+  --muted:#4d6a6b;
+  --paper:#fbf9f6;
+  --line:#cde2dd;
+  --gold:#f4bbb4;
+  --gold-light:#fff0ec;
+  --book-turquoise:#5fc5bc;
+  --book-coral:#e87377;
+  --book-coral-dark:#b83e50;
+}
+body{background:#e5eeea}
+.app-shell{background:var(--paper);box-shadow:0 14px 60px #225e591c}
+.hero{background:linear-gradient(150deg,#72d1c7 0%,#5fc5bc 52%,#49aea9 100%);color:#143e42}
+.hero:before{background:radial-gradient(circle at 95% 0%,#ffffff62,transparent 42%),radial-gradient(circle at 0% 100%,#dcffff34,transparent 45%)}
+.hero h1{color:#16484b}
+.hero-kicker{color:#275b5b}
+.hero-desc,.letter-hero .hero-desc{color:#214e50}
+.hero-pattern{color:#ffffff8c}
+.seal{background:var(--book-coral);color:#fff;box-shadow:0 3px 0 #aa5360}
+.language-switch{border-color:#ffffffc9;background:#ffffff3b}
+.language-button{color:#164648}
+.language-button.active{background:#fff;color:#164648;box-shadow:0 2px 0 #cb837e}
+.pilot-badge{border-color:#2f77777a;color:#27595a}
+.hero-action{border-color:#b74654;background:#fff;color:#a72e41;box-shadow:0 4px 0 #b15560}
+.hero-action:hover{background:#fff1ed}
+.stage-tabs{background:#58bdb5;border-color:#31978f;box-shadow:0 12px 30px #267e791f}
+.stage-tab{border-color:#e9b4ae;background:#fff7f2;color:#164446;box-shadow:0 3px 0 #b27876}
+.stage-tab.active{border-color:#ae4151;background:#fff;color:#9d3343;box-shadow:0 4px 0 #ad5964}
+.back-link{color:#ad4051}
+.cover-entry,.intro-view,.stage-notice{border-color:#d1e4df;box-shadow:0 8px 25px #1c625d11}
+.intro-steps li{border-color:#d2e5e0;background:#f9fdfb}
+.intro-board-note{border-left-color:#d95f6b;background:#eaf7f3}
+.eyebrow{color:#af4854}
+.count{color:#235e5e;background:#dff4ee}
+.item{border-color:#a8d9d0;background:#e8f7f3;color:#164446;box-shadow:0 4px 0 #b9dfd5,0 9px 20px #236e690d}
+.item:nth-child(3n+2){background:#fff1ec;border-color:#efc4bc;box-shadow:0 4px 0 #e6c6bf,0 9px 20px #236e690d}
+.item:nth-child(3n+3){background:#fffdfb;border-color:#c8e3dd;box-shadow:0 4px 0 #d3e7e1,0 9px 20px #236e690d}
+.item:hover{background:#fff7f4;border-color:#df7881;box-shadow:0 6px 0 #e9b8b7,0 11px 22px #236e6916}
+.item-number{border-color:#e09a9b;background:#fff4f0;color:#a73f4e}
+.item .glyph{border-color:#a9d5cb;background:#fff;color:#236d6b;box-shadow:inset 0 -3px 0 #dcf0e9}
+.item:nth-child(3n+2) .glyph{border-color:#eac0b9;background:#fff;box-shadow:inset 0 -3px 0 #f8e5e0}
+.item-arrow{background:#b83e50;color:#fff}
+.letter-hero .hero-back{border-color:#2d7775;background:#fff;color:#235e5e;box-shadow:0 2px 0 #319389}
+.letter-hero h1{color:#e65f68;-webkit-text-fill-color:#e65f68}
+.letter-hero .stage-tab{border-color:#b4dcd3;background:#fff;color:#174649;box-shadow:0 3px 0 #71afa7}
+.letter-hero .stage-tab:nth-child(even){border-color:#edbbb5;background:#fff1ec;box-shadow:0 3px 0 #d79b9a}
+.letter-hero .stage-tab.active,.letter-hero .stage-tab.active:nth-child(even){border-color:#fff;background:#b83e50;color:#fff;box-shadow:0 3px 0 #87303e,0 0 0 2px #fff}
+.letter-hero .stage-number{border-color:#d99699;background:#fff2ed;color:#a63f4b}
+.letter-hero .stage-tab.active .stage-number{border-color:#fff;background:#fff;color:#a63f4b}
+.letter-hero .stage-tab:after{color:#357874}
+.letter-hero .stage-tab.active:after{color:#fff}
+.intro-view{border-color:#cde3db;background:#fff}
+.intro-view .eyebrow{color:#af4854}
+.intro-view h2{color:#164446}
+.intro-view>p:not(.eyebrow){border-left-color:#e87377;color:#3d6060}
+.intro-steps:before{background:#e8b9b2}
+.intro-steps li{border-bottom-color:#dbe9e4;color:#164446}
+.intro-steps li:before{border-color:#c85562;background:#b83e50;color:#fff;box-shadow:0 0 0 4px #fff}
+.intro-board-note{border-color:#b7dfd5;border-left-color:#e87377;background:#edf8f4;color:#164446}
+.intro-board-note strong{color:#164446}
+.intro-board-note p{color:#456a67}
+.practice{border-color:#add9d0;background:#e7f6f1;box-shadow:0 10px 32px #276c6718}
+.practice-hint,.status{color:#486a68}
+.sample-char{border-color:#d6dcd5;background:#fff8f3;color:#236d6b}
+.book-ref{color:#50736a}
+.board{border-color:#318b83;box-shadow:0 8px 24px #236e6921,inset 0 0 0 6px #fff}
+.board:before{border-top-color:#a7cdc4}
+.board-label{border-color:#cde2dc;color:#4a6e69}
+.text-guide{color:#77bbaa8a}
+.guide .trace{stroke:#a9d8c9}
+.guide .dot{fill:#b9dfd2;stroke:#3d8e81}
+.guide .demo-line{stroke:#247a77}
+.guide .demo-dot{fill:#247a77}
+.button-primary{border-color:#155d5b;background:#236d6b;box-shadow:0 3px 0 #134745}
+.button-primary span{color:#fff}
+.button-secondary{border-color:#b6d8cd;background:#eaf6ef;color:#1e5957;box-shadow:0 3px 0 #aacfc3}
+.button-next{border-color:#e7a6a5;background:#fff0ec;color:#9d3d4b;box-shadow:0 3px 0 #daa29f}
+.board-tools #toggleGuide{border-color:#a8d5c7;background:#d9f0e6;color:#1d5752;box-shadow:0 3px 0 #a8d5c7}
+.board-tools #toggleGuide:hover{background:#cce8db}
+.board-tools #clearInk{border-color:#e5aaa8;background:#ffe7e1;color:#85414a;box-shadow:0 3px 0 #dda4a1}
+.board-tools #clearInk:hover{background:#ffdbd5}
+.board-tools .button:disabled{border-color:#b5d2cb;background:#dcece6;color:#53716b}
+.exercise-choice{border-color:#e6aaa7;background:#fff0e9;color:#5b4145;box-shadow:0 2px 0 #d8aaaa}
+.exercise-choice.active{border-color:#9f3445;background:#b83e50;color:#fff;box-shadow:0 2px 0 #842b3b}
+.ink-color.active{border-color:#b83e50;background:#ffe6e0;box-shadow:0 0 0 2px #df7780,0 2px 0 #d8a5a1}
+.ink-colors{border-color:#b8dacf;background:#f0f9f4}
+.ink-color{border-color:#bad7cb;background:#e8f5ef;color:#1e5552}
+.ink-colors-label{color:#4a6d67}
+.actions #nextLetterAfterWords{border-color:#b3d9ce;background:#e5f3ed;color:#1e5957}
+.word-write-line{border-bottom-color:#a2cfc4}
+.tip{border-color:#ead1c8;background:#fff1ea}
+.tip-icon{background:#f1bbb1;color:#9a3d4a}
+footer{color:#5d7672}
