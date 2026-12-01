@@ -395,7 +395,9 @@ function fitGuide(){
     if(ink.body){
       const fraction=isolatedRuleFraction[activeLetter().char];
       const bodyRule=ink.body.bottom-(ink.body.bottom-ink.body.top)*fraction;
-      glyph.setAttribute('y',Number(glyph.getAttribute('y'))+rect.height*.61-bodyRule);
+      // Ба's lower contour must touch the guide rule on high-density phones.
+      const ruleTouchOffset=activeLetter().char==='ب'?1:0;
+      glyph.setAttribute('y',Number(glyph.getAttribute('y'))+rect.height*.61-bodyRule+ruleTouchOffset);
     }
     const finalInk=visibleInk(glyph,rect.width,rect.height);
     const preview=finalInk.canvas;
