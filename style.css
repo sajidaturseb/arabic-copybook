@@ -56,9 +56,9 @@ h2{font-size:clamp(1.6rem,5.4vw,2.2rem);line-height:1.1;margin:0}
 .board{position:relative;width:100%;height:clamp(300px,48vw,410px);overflow:hidden;border:3px solid #4f83cb;border-radius:20px;background:#fff;box-shadow:0 8px 24px #17408020,inset 0 0 0 6px #fff;touch-action:none}
 .board:before{content:"";position:absolute;left:0;right:0;top:61%;border-top:2px solid #a5c0e7;pointer-events:none}
 .board:after{content:"";position:absolute;inset:0;border:9px solid #ffffff42;border-radius:19px;pointer-events:none}
-.board-label{position:absolute;z-index:2;left:15px;top:13px;border:1px solid #d4e2f2;border-radius:999px;padding:5px 10px;color:#44668e;background:#fff;font-size:.8rem;font-weight:700;pointer-events:none}
+.board-label{position:absolute;z-index:4;left:15px;top:13px;border:1px solid #d4e2f2;border-radius:999px;padding:5px 10px;color:#44668e;background:#fff;font-size:.8rem;font-weight:700;pointer-events:none}
 .guide,#inkCanvas{position:absolute;inset:0;width:100%;height:100%}
-.guide{pointer-events:none;transition:opacity .25s}
+.guide{z-index:2;pointer-events:none;transition:opacity .25s}
 .text-guide{position:absolute;top:calc(61% - 110px);left:6px;right:6px;z-index:1;text-align:center;color:#8ab1e08a;font-family:"Noto Naskh Arabic","Traditional Arabic",serif;font-size:clamp(4rem,20vw,8rem);line-height:1.5;white-space:nowrap;pointer-events:none}
 .board.hide-guide .guide,.board.hide-guide .text-guide{opacity:0}
 .guide .trace{fill:none;stroke:#b8d0ec;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.5 2}
@@ -67,7 +67,12 @@ h2{font-size:clamp(1.6rem,5.4vw,2.2rem);line-height:1.1;margin:0}
 .guide .start-core{fill:#a6712d}
 .guide .demo-line{fill:none;stroke:#185cba;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 .guide .demo-dot{fill:#185cba}
-#inkCanvas{z-index:2;touch-action:none;cursor:crosshair}
+.guide .demo-copy{fill:#b94055}
+.guide .demo-mask-stroke{fill:none;stroke:#fff;stroke-width:28;stroke-linecap:round;stroke-linejoin:round}
+.guide .demo-mask-dot{fill:#fff}
+.guide .demo-arrow-shaft{fill:#a72d43}
+.guide .demo-arrow-tip{fill:#ed303e;stroke:#fff;stroke-width:1}
+#inkCanvas{z-index:3;touch-action:none;cursor:crosshair}
 .status{min-height:43px;display:flex;align-items:center;margin:0;padding:10px 4px;color:#456587;font-size:.94rem}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .button{min-height:51px;border-radius:13px;padding:10px 13px;font-size:.98rem;font-weight:700;line-height:1.18}

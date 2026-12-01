@@ -1,11 +1,12 @@
-const baStroke = [[.78,.42],[.75,.56],[.60,.60],[.42,.60],[.25,.56],[.22,.43]];
-const nunStroke = [[.70,.42],[.71,.58],[.61,.72],[.45,.73],[.31,.62],[.30,.45]];
+// Start at the right tip, follow the body on the rule, and finish at the left tip.
+const baStroke = [[.78,.32],[.80,.47],[.77,.59],[.60,.61],[.42,.61],[.25,.58],[.20,.45],[.22,.32]];
+const nunStroke = [[.70,.58],[.70,.42],[.71,.58],[.61,.72],[.45,.73],[.31,.62],[.30,.45]];
 const items = {
   letters: [
     {char:'ا',name:{ru:'Алиф',tt:'Әлиф'},hint:{ru:'Ведите линию сверху вниз.',tt:'Сызыкны өстән аска таба сызыгыз.'},strokes:[[[.50,.225],[.50,.32],[.50,.42],[.50,.51],[.50,.60]]],dots:[]},
-    {char:'ب',name:{ru:'Ба',tt:'Бә'},hint:{ru:'Начните справа. Точка находится под буквой.',tt:'Уң яктан башлагыз. Нокта хәрефнең астында урнаша.'},strokes:[baStroke],dots:[[.50,.73]]},
+    {char:'ب',name:{ru:'Ба',tt:'Бә'},hint:{ru:'Начните справа. Точка находится под буквой.',tt:'Уң яктан башлагыз. Нокта хәрефнең астында урнаша.'},strokes:[baStroke],dots:[[.50,.70]]},
     {char:'ت',name:{ru:'Та',tt:'Тә'},hint:{ru:'Начните справа. Две точки находятся над буквой.',tt:'Уң яктан башлагыз. Ике нокта хәрефнең өстендә урнаша.'},strokes:[[[.78,.45],[.75,.59],[.60,.63],[.42,.63],[.25,.59],[.22,.46]]],dots:[[.55,.33],[.45,.33]]},
-    {char:'د',name:{ru:'Даль',tt:'Дәл'},hint:{ru:'Ведите линию от верхней части влево.',tt:'Өске өлештән сулга таба сызыгыз.'},strokes:[[[.44,.34],[.54,.45],[.60,.58],[.48,.63],[.35,.62]]],dots:[]},
+    {char:'د',name:{ru:'Даль',tt:'Дәл'},hint:{ru:'Ведите линию от верхней части влево.',tt:'Өске өлештән сулга таба сызыгыз.'},strokes:[[[.60,.34],[.55,.45],[.59,.55],[.49,.63],[.35,.62]]],dots:[]},
     {char:'ر',name:{ru:'Ра',tt:'Ра'},hint:{ru:'Проведите плавную дугу ниже строки.',tt:'Сызык астына таба йомшак дуга сызыгыз.'},strokes:[[[.58,.42],[.59,.55],[.53,.68],[.41,.76],[.29,.77]]],dots:[]},
     {char:'ن',name:{ru:'Нун',tt:'Нун'},hint:{ru:'Посмотрите на форму буквы в книге.',tt:'Китаптагы хәреф формасын карагыз.'},strokes:[nunStroke],dots:[[.50,.26]]},
     {char:'و',name:{ru:'Вау',tt:'Вау'},hint:{ru:'Сначала петля, затем хвост вниз.',tt:'Башта боҗра, аннары аска таба койрык сызыгыз.'},strokes:[[[.52,.48],[.44,.42],[.51,.33],[.60,.41],[.58,.56],[.48,.69],[.34,.75]]],dots:[]}
@@ -49,14 +50,14 @@ const letterOrder = [
 ];
 // Simplified writing routes for the isolated letter. The printed letter above
 // remains the visual authority; these routes show the hand's broad direction.
-const dalRoute=[[[.44,.34],[.54,.45],[.60,.58],[.48,.63],[.35,.62]]];
+const dalRoute=[[[.60,.34],[.55,.45],[.59,.55],[.49,.63],[.35,.62]]];
 const raRoute=[[[.58,.42],[.59,.55],[.53,.68],[.41,.76],[.29,.77]]];
-const haRoute=[[[.69,.37],[.56,.39],[.46,.45],[.39,.52],[.46,.59],[.60,.60],[.59,.70],[.47,.77],[.30,.76]]];
+const haRoute=[[[.40,.38],[.53,.35],[.69,.37]],[[.69,.37],[.56,.44],[.43,.52],[.39,.63],[.47,.75],[.60,.75]]];
 const aynRoute=[[[.56,.34],[.44,.35],[.40,.43],[.48,.48],[.59,.49],[.50,.54],[.42,.64],[.45,.72],[.57,.75]]];
 const sinRoute=[[[.79,.49],[.76,.59],[.70,.58],[.68,.46],[.65,.58],[.58,.57],[.56,.45],[.53,.58],[.46,.59],[.38,.55],[.31,.59],[.30,.70],[.40,.76],[.54,.75]]];
 const sadRoute=[[[.76,.48],[.75,.38],[.66,.34],[.57,.40],[.58,.52],[.72,.54],[.56,.56],[.39,.54],[.30,.58],[.29,.69],[.39,.76],[.54,.75]]];
 const extraRoutes={
-  'ء':{strokes:[[[.60,.36],[.52,.32],[.46,.38],[.47,.48],[.59,.50]],[[.41,.58],[.63,.58]]],dots:[]},
+  'ء':{strokes:[[[.50,.225],[.50,.32],[.50,.42],[.50,.51],[.50,.60]],[[.60,.31],[.52,.30],[.45,.36],[.48,.43],[.58,.43]],[[.43,.47],[.62,.47]]],dots:[]},
   'ي':{strokes:[baStroke],dots:[[.55,.74],[.44,.77]]},
   'م':{strokes:[[[.60,.43],[.55,.34],[.45,.36],[.41,.45],[.50,.53],[.61,.51],[.62,.43]],[[.56,.54],[.51,.66],[.39,.73],[.28,.71]]],dots:[]},
   'ل':{strokes:[[[.61,.23],[.61,.39],[.60,.56],[.51,.63],[.37,.64],[.28,.58],[.27,.47]]],dots:[]},
@@ -74,8 +75,8 @@ const extraRoutes={
   'غ':{strokes:aynRoute,dots:[[.53,.24]]},
   'س':{strokes:sinRoute,dots:[]},
   'ش':{strokes:sinRoute,dots:[[.45,.28],[.56,.27],[.51,.20]]},
-  'ط':{strokes:[[[.62,.23],[.62,.39],[.62,.54]],[[.69,.54],[.64,.46],[.50,.43],[.38,.50],[.32,.58],[.46,.62],[.65,.60]]],dots:[]},
-  'ظ':{strokes:[[[.62,.23],[.62,.39],[.62,.54]],[[.69,.54],[.64,.46],[.50,.43],[.38,.50],[.32,.58],[.46,.62],[.65,.60]]],dots:[[.52,.29]]},
+  'ط':{strokes:[[[.69,.54],[.64,.46],[.50,.43],[.38,.50],[.32,.58],[.46,.62],[.65,.60]],[[.62,.23],[.62,.39],[.62,.54]]],dots:[]},
+  'ظ':{strokes:[[[.69,.54],[.64,.46],[.50,.43],[.38,.50],[.32,.58],[.46,.62],[.65,.60]],[[.62,.23],[.62,.39],[.62,.54]]],dots:[[.52,.29]]},
   'ص':{strokes:sadRoute,dots:[]},
   'ض':{strokes:sadRoute,dots:[[.64,.25]]}
 };
@@ -234,7 +235,7 @@ function initialLanguage(){
   if(requested==='ru'||requested==='tt')return requested;
   try{return localStorage.getItem('arabic-copybook-lang')==='tt'?'tt':'ru'}catch{return 'ru'}
 }
-const state={lang:initialLanguage(),view:'cover',letterIndex:0,stage:'letters',index:0,showGuide:true,inkColor:'base',strokes:[],active:null,demoToken:0,animation:null};
+const state={lang:initialLanguage(),view:'cover',letterIndex:0,stage:'letters',index:0,showGuide:true,inkColor:'base',strokes:[],active:null,demoToken:0,animation:null,demoFrame:0,demoResolve:null};
 const ctx=els.canvas.getContext('2d');
 const svgNS='http://www.w3.org/2000/svg';
 const activeLetter=()=>items.letters[state.letterIndex];
@@ -291,7 +292,7 @@ function svg(tag,attributes={}){
   return el;
 }
 function boardPoint([x,y]){
-  const rect=els.board.getBoundingClientRect();
+  const rect=els.guide.getBoundingClientRect();
   const scale=224;
   return [rect.width/2+(x-.5)*scale,rect.height*.6+(y-.6)*scale];
 }
@@ -311,43 +312,52 @@ function clearDemo(){
   state.demoToken++;
   if(state.animation)state.animation.cancel();
   state.animation=null;
-  els.guide.querySelectorAll('.demo-line,.demo-dot').forEach(node=>node.remove());
+  if(state.demoFrame)cancelAnimationFrame(state.demoFrame);
+  state.demoFrame=0;
+  if(state.demoResolve)state.demoResolve();
+  state.demoResolve=null;
+  els.guide.querySelectorAll('.demo-line,.demo-dot,.demo-pointer,.demo-mask-root,.demo-copy').forEach(node=>node.remove());
 }
 function drawGuide(){
   clearDemo();
   els.guide.replaceChildren();
-  const rect=els.board.getBoundingClientRect();
+  const rect=els.guide.getBoundingClientRect();
   els.guide.setAttribute('viewBox',`0 0 ${rect.width} ${rect.height}`);
 }
+// Each isolated letter was checked against its first writing row in the book.
+// A zero keeps the letter's unshifted relationship to the rule.
+// Connected forms retain their original placement.
+const isolatedLineShift={
+  'ا':.13,'ء':.13,'و':.04,'ي':.04,'ن':.145,'م':0,'ل':.13,'ر':0,'ز':0,
+  'ب':.15,'ت':.15,'ث':.15,'ف':.15,'د':.16,'ذ':.16,'ك':.15,
+  'ق':.04,'ه':.14,'ح':0,'خ':0,'ج':0,'ع':0,'غ':0,'س':0,'ش':0,
+  'ط':.15,'ظ':.15,'ص':0,'ض':0
+};
+// The 29 isolated-letter routes follow the writing directions shown in the
+// book. Connected forms keep their existing, separate presentation.
+const bookCheckedMotion=new Set(letterOrder.map(([char])=>char));
 function fitGuide(){
   if(state.view!=='letter'||state.stage==='words')return;
   const glyph=els.textGuide.querySelector('.glyph-model');
   if(!glyph)return;
-  if(state.stage!=='letters'){
-    const guideSvg=els.textGuide.querySelector('.glyph-svg');
-    const rect=guideSvg.getBoundingClientRect();
-    guideSvg.setAttribute('viewBox',`0 0 ${rect.width} ${rect.height}`);
-    glyph.setAttribute('x',rect.width/2);
-    glyph.setAttribute('y',rect.height*.61);
-    let low=1,high=300;
-    for(let i=0;i<15;i++){
-      const size=(low+high)/2;
-      glyph.style.fontSize=`${size}px`;
-      const box=glyph.getBBox();
-      if(box.x>=14&&box.x+box.width<=rect.width-14&&box.y>=44&&box.y+box.height<=rect.height-18)low=size;
-      else high=size;
-    }
-    glyph.style.fontSize=`${low}px`;
-    return;
+  const guideSvg=els.textGuide.querySelector('.glyph-svg');
+  const rect=guideSvg.getBoundingClientRect();
+  if(!rect.width||!rect.height)return;
+  guideSvg.setAttribute('viewBox',`0 0 ${rect.width} ${rect.height}`);
+  glyph.setAttribute('x',rect.width/2);
+  const lineShift=state.stage==='letters'?isolatedLineShift[activeLetter().char]:0;
+  if(lineShift===undefined)throw new Error('Isolated letter has no line placement');
+  let low=1,high=300;
+  for(let i=0;i<15;i++){
+    const size=(low+high)/2;
+    glyph.style.fontSize=`${size}px`;
+    glyph.setAttribute('y',rect.height*.61+size*lineShift);
+    const box=glyph.getBBox();
+    if(box.x>=14&&box.x+box.width<=rect.width-14&&box.y>=44&&box.y+box.height<=rect.height-18)low=size;
+    else high=size;
   }
-  glyph.style.fontSize='300px';
-  const glyphRect=glyph.getBoundingClientRect();
-  const boardRect=els.board.getBoundingClientRect();
-  if(!glyphRect.width||!glyphRect.height)return;
-  const availableWidth=Math.max(1,boardRect.width-28);
-  const availableHeight=Math.max(1,boardRect.height-24);
-  const scale=Math.min(1,availableWidth/glyphRect.width,availableHeight/glyphRect.height);
-  glyph.style.fontSize=`${Math.floor(300*scale)}px`;
+  glyph.style.fontSize=`${low}px`;
+  glyph.setAttribute('y',rect.height*.61+low*lineShift);
 }
 function renderChoices(){
   els.itemList.replaceChildren();
@@ -355,11 +365,12 @@ function renderChoices(){
     const button=document.createElement('button');
     button.type='button';
     button.className='item';
-    button.setAttribute('aria-label',`${item.name[state.lang]}: ${item.char}`);
+    const shownChar=item.char==='ء'?'أ':item.char;
+    button.setAttribute('aria-label',`${item.name[state.lang]}: ${shownChar}`);
     const number=document.createElement('span');
     number.className='item-number';number.textContent=String(index+1).padStart(2,'0');
     const glyph=document.createElement('span');
-    glyph.className='glyph';glyph.lang='ar';glyph.dir='rtl';glyph.textContent=item.char;
+    glyph.className='glyph';glyph.lang='ar';glyph.dir='rtl';glyph.textContent=shownChar;
     const name=document.createElement('span');
     name.className='item-name';name.textContent=item.name[state.lang];
     const arrow=document.createElement('span');
@@ -408,13 +419,14 @@ function render(resetInk=true){
   els.practice.hidden=false;
   renderExerciseChoices();
   const item=activeItem();
+  const displayedChar=state.stage==='letters'&&item.char==='ء'?'أ':item.char;
   const wordStage=state.stage==='words';
   els.practiceTitle.textContent=wordStage?(state.lang==='ru'?'Три слова':'Өч сүз'):state.stage==='letters'?item.name[state.lang]:state.stage==='forms'?t().stage2:state.stage==='marks'?t().stage3:t().stage4;
   els.practiceHint.textContent=wordStage?(state.lang==='ru'?'Смотрите на слова справа и пишите их на трёх линиях.':'Уң яктагы сүзләргә карап, аларны өч сызыкка языгыз.'):item.hint[state.lang];
   const entry=curriculumByLetter.get(activeLetter().char);
   els.bookRef.textContent=wordStage?(state.lang==='ru'?'Слова из «Азбуки Корана».':'«Коръән әлифбасы»ннан сүзләр.'):(state.lang==='ru'?`«Азбука Корана», с. ${entry.pages}.`:`«Коръән әлифбасы», ${entry.pages} нче битләр.`);
   els.sampleChar.hidden=wordStage;
-  if(!wordStage){els.sampleChar.textContent=item.char;els.sampleChar.setAttribute('aria-label',item.name[state.lang]);}
+  if(!wordStage){els.sampleChar.textContent=displayedChar;els.sampleChar.setAttribute('aria-label',item.name[state.lang]);}
   els.textGuide.classList.toggle('word-list',wordStage);
   if(wordStage){
     els.textGuide.replaceChildren(...activeStageItems().map(word=>{
@@ -430,18 +442,11 @@ function render(resetInk=true){
       return row;
     }));
   }else{
-    if(state.stage==='letters'){
-      const glyph=document.createElement('span');
-      glyph.className='glyph-model';
-      glyph.textContent=item.char;
-      els.textGuide.replaceChildren(glyph);
-    }else{
-      const guideSvg=svg('svg',{class:'glyph-svg','aria-hidden':'true'});
-      const glyph=svg('text',{class:'glyph-model',lang:'ar',direction:'rtl','text-anchor':'middle'});
-      glyph.textContent=item.char;
-      guideSvg.append(glyph);
-      els.textGuide.replaceChildren(guideSvg);
-    }
+    const guideSvg=svg('svg',{class:'glyph-svg','aria-hidden':'true'});
+    const glyph=svg('text',{class:'glyph-model',lang:'ar',direction:'rtl','text-anchor':'middle'});
+    glyph.textContent=displayedChar;
+    guideSvg.append(glyph);
+    els.textGuide.replaceChildren(guideSvg);
   }
   els.board.classList.toggle('stage-word',wordStage||state.stage==='joinedMarks');
   els.board.classList.toggle('stage-words',wordStage);
@@ -506,6 +511,66 @@ async function showDemo(){
   state.showGuide=true;els.board.classList.remove('hide-guide');
   syncGuideButton();
   els.status.textContent=t().statusDemo;
+  const item=activeItem();
+  if(state.stage==='letters'&&bookCheckedMotion.has(activeLetter().char)&&item.strokes?.length){
+    const model=els.textGuide.querySelector('.glyph-model');
+    const rect=els.guide.getBoundingClientRect();
+    const maskId=`demo-letter-mask-${token}`;
+    const defs=svg('defs',{class:'demo-mask-root'});
+    const mask=svg('mask',{id:maskId,maskUnits:'userSpaceOnUse',maskContentUnits:'userSpaceOnUse',x:0,y:0,width:rect.width,height:rect.height});
+    defs.append(mask);
+    els.guide.append(defs);
+    const copy=svg('text',{class:'demo-copy',x:rect.width/2,y:model.getAttribute('y'),lang:'ar',direction:'rtl','text-anchor':'middle',mask:`url(#${maskId})`});
+    copy.style.fontFamily=getComputedStyle(model).fontFamily;
+    copy.style.fontSize=model.style.fontSize;
+    copy.textContent=model.textContent;
+    els.guide.append(copy);
+    const pointer=svg('g',{class:'demo-pointer'});
+    pointer.append(
+      svg('path',{class:'demo-arrow-shaft',d:'M -18 -2.7 L -5 -2.7 L -5 2.7 L -18 2.7 Z'}),
+      svg('path',{class:'demo-arrow-tip',d:'M -7 -7 L 3 0 L -7 7 Z'})
+    );
+    els.guide.append(pointer);
+    for(const stroke of item.strokes){
+      if(token!==state.demoToken)return;
+      const path=svg('path',{class:'demo-mask-stroke',d:pathData(stroke)});
+      mask.append(path);
+      const length=path.getTotalLength();
+      path.style.strokeDasharray=String(length);
+      path.style.strokeDashoffset=String(length);
+      await new Promise(resolve=>{
+        state.demoResolve=resolve;
+        const duration=Math.max(800,Math.min(1700,length*9));
+        let start;
+        const step=time=>{
+          if(token!==state.demoToken){state.demoResolve=null;resolve();return}
+          if(start===undefined)start=time;
+          const progress=Math.min(1,(time-start)/duration);
+          const distance=length*progress;
+          const here=path.getPointAtLength(distance);
+          const before=path.getPointAtLength(Math.max(0,distance-1));
+          const after=path.getPointAtLength(Math.min(length,distance+1));
+          const angle=Math.atan2(after.y-before.y,after.x-before.x)*180/Math.PI;
+          path.style.strokeDashoffset=String(length-distance);
+          pointer.setAttribute('transform',`translate(${here.x} ${here.y}) rotate(${angle})`);
+          if(progress<1)state.demoFrame=requestAnimationFrame(step);
+          else{state.demoFrame=0;state.demoResolve=null;resolve()}
+        };
+        state.demoFrame=requestAnimationFrame(step);
+      });
+    }
+    if(token!==state.demoToken)return;
+    pointer.remove();
+    for(const dot of item.dots||[]){
+      const [x,y]=boardPoint(dot);
+      mask.append(svg('circle',{class:'demo-mask-dot',cx:x,cy:y,r:15}));
+    }
+    // Finish with the complete printed glyph, including any edges the route
+    // did not touch. The animation still reveals it progressively above.
+    mask.append(svg('rect',{x:0,y:0,width:rect.width,height:rect.height,fill:'#fff'}));
+    els.status.textContent=t().statusDemoDone;
+    return;
+  }
   const glyph=els.textGuide.querySelector('.glyph-model');
   if(!glyph)return;
   state.animation=glyph.animate([{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0)'}],{duration:1300,easing:'ease-in-out'});
@@ -515,6 +580,7 @@ async function showDemo(){
 }
 
 els.canvas.addEventListener('pointerdown',event=>{
+  event.preventDefault();
   clearDemo();
   els.canvas.setPointerCapture(event.pointerId);
   state.active={points:[pointFromEvent(event)],color:state.inkColor};
@@ -523,6 +589,7 @@ els.canvas.addEventListener('pointerdown',event=>{
 });
 els.canvas.addEventListener('pointermove',event=>{
   if(!state.active)return;
+  event.preventDefault();
   const point=pointFromEvent(event);
   const points=state.active.points;
   const last=points[points.length-1];
@@ -531,6 +598,8 @@ els.canvas.addEventListener('pointermove',event=>{
 function endStroke(){if(!state.active)return;state.strokes.push(state.active);state.active=null;redrawInk()}
 els.canvas.addEventListener('pointerup',endStroke);
 els.canvas.addEventListener('pointercancel',endStroke);
+els.canvas.addEventListener('lostpointercapture',endStroke);
+els.board.addEventListener('touchmove',event=>event.preventDefault(),{passive:false});
 els.stageButtons.forEach(button=>button.addEventListener('click',()=>setStage(button.dataset.stage)));
 function goTo(view){state.view=view;render();window.scrollTo({top:0,behavior:'smooth'})}
 els.heroAction.addEventListener('click',()=>{
