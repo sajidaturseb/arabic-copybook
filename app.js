@@ -296,8 +296,8 @@ function boardPoint([x,y]){
   const scale=224;
   return [rect.width/2+(x-.5)*scale,rect.height*.6+(y-.6)*scale];
 }
-function pathData(points){
-  const p=points.map(boardPoint);
+function pathData(points,pointFor=boardPoint){
+  const p=points.map(pointFor);
   if(p.length===1)return `M ${p[0][0]} ${p[0][1]}`;
   if(p.length===2)return `M ${p[0][0]} ${p[0][1]} L ${p[1][0]} ${p[1][1]}`;
   let d=`M ${p[0][0]} ${p[0][1]}`;
@@ -316,7 +316,8 @@ function clearDemo(){
   state.demoFrame=0;
   if(state.demoResolve)state.demoResolve();
   state.demoResolve=null;
-  els.guide.querySelectorAll('.demo-line,.demo-dot,.demo-pointer,.demo-mask-root,.demo-copy').forEach(node=>node.remove());
+  els.guide.querySelectorAll('.demo-line,.demo-dot,.demo-pointer,.demo-mask-root,.demo-copy,.demo-path').forEach(node=>node.remove());
+  els.textGuide.querySelectorAll('.demo-canvas').forEach(node=>node.remove());
 }
 function drawGuide(){
   clearDemo();
@@ -333,6 +334,37 @@ const isolatedLineShift={
   'ق':.04,'ه':.14,'ح':0,'خ':0,'ج':0,'ع':0,'غ':0,'س':0,'ش':0,
   'ط':.15,'ظ':.15,'ص':0,'ض':0
 };
+// The phone and desktop must agree on the *visible* body of the printed letter.
+// Arabic font baselines include a large invisible ascender/descender area, and
+// dots must not be mistaken for the writing body when locating the rule.
+const isolatedRuleFraction={
+  'ا':0,'ء':0,'و':.65,'ي':.6,'ن':.7,'م':.65,'ل':.4,'ر':.7,'ز':.7,
+  'ب':0,'ت':0,'ث':0,'ف':.25,'د':.25,'ذ':.25,'ك':.3,
+  'ق':.55,'ه':.1,'ح':.65,'خ':.65,'ج':.65,'ع':.65,'غ':.65,
+  'س':.65,'ش':.65,'ط':.15,'ظ':.15,'ص':.6,'ض':.6
+};
+function visibleInk(glyph,width,height){
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.ceil(width);canvas.height=Math.ceil(height);
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  ctx.fillStyle='#000';
+  ctx.font=`${glyph.style.fontSize} ${getComputedStyle(glyph).fontFamily}`;
+  ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.direction='rtl';
+  ctx.fillText(glyph.textContent,width/2,Number(glyph.getAttribute('y')));
+  const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+  const bands=[];
+  let band=null;
+  for(let y=0;y<canvas.height;y++){
+    let row=[];
+    for(let x=0;x<canvas.width;x++)if(data[(y*canvas.width+x)*4+3]>40)row.push([x,y]);
+    if(!row.length){band=null;continue}
+    if(!band){band={left:canvas.width,right:0,top:y,bottom:y,pixels:[]};bands.push(band)}
+    band.bottom=y;
+    for(const [x,py] of row){band.left=Math.min(band.left,x);band.right=Math.max(band.right,x);band.pixels.push([x,py])}
+  }
+  bands.sort((a,b)=>b.pixels.length-a.pixels.length);
+  return {canvas,body:bands[0],other:bands.slice(1)};
+}
 // The 29 isolated-letter routes follow the writing directions shown in the
 // book. Connected forms keep their existing, separate presentation.
 const bookCheckedMotion=new Set(letterOrder.map(([char])=>char));
@@ -358,6 +390,23 @@ function fitGuide(){
   }
   glyph.style.fontSize=`${low}px`;
   glyph.setAttribute('y',rect.height*.61+low*lineShift);
+  if(state.stage==='letters'){
+    const ink=visibleInk(glyph,rect.width,rect.height);
+    if(ink.body){
+      const fraction=isolatedRuleFraction[activeLetter().char];
+      const bodyRule=ink.body.bottom-(ink.body.bottom-ink.body.top)*fraction;
+      glyph.setAttribute('y',Number(glyph.getAttribute('y'))+rect.height*.61-bodyRule);
+    }
+    const finalInk=visibleInk(glyph,rect.width,rect.height);
+    const preview=finalInk.canvas;
+    preview.className='glyph-ink-canvas';
+    const ctx=preview.getContext('2d');
+    ctx.globalCompositeOperation='source-in';
+    ctx.fillStyle=getComputedStyle(els.textGuide).color;
+    ctx.fillRect(0,0,preview.width,preview.height);
+    els.textGuide.querySelector('.glyph-ink-canvas')?.remove();
+    els.textGuide.append(preview);
+  }
 }
 function renderChoices(){
   els.itemList.replaceChildren();
@@ -450,6 +499,7 @@ function render(resetInk=true){
   }
   els.board.classList.toggle('stage-word',wordStage||state.stage==='joinedMarks');
   els.board.classList.toggle('stage-words',wordStage);
+  els.board.classList.toggle('isolated-letter',state.stage==='letters');
   els.sampleChar.classList.toggle('sample-long',state.stage==='joinedMarks');
   els.demo.hidden=wordStage;
   els.demo.disabled=false;
@@ -508,66 +558,108 @@ function clearInk(updateStatus=true){
 async function showDemo(){
   clearDemo();
   const token=state.demoToken;
+  if(state.stage==='letters'){
+    await document.fonts.load('100px "Noto Naskh Arabic"');
+    if(token!==state.demoToken)return;
+    fitGuide();
+  }
   state.showGuide=true;els.board.classList.remove('hide-guide');
   syncGuideButton();
   els.status.textContent=t().statusDemo;
   const item=activeItem();
   if(state.stage==='letters'&&bookCheckedMotion.has(activeLetter().char)&&item.strokes?.length){
     const model=els.textGuide.querySelector('.glyph-model');
-    const rect=els.guide.getBoundingClientRect();
-    const maskId=`demo-letter-mask-${token}`;
-    const defs=svg('defs',{class:'demo-mask-root'});
-    const mask=svg('mask',{id:maskId,maskUnits:'userSpaceOnUse',maskContentUnits:'userSpaceOnUse',x:0,y:0,width:rect.width,height:rect.height});
-    defs.append(mask);
-    els.guide.append(defs);
-    const copy=svg('text',{class:'demo-copy',x:rect.width/2,y:model.getAttribute('y'),lang:'ar',direction:'rtl','text-anchor':'middle',mask:`url(#${maskId})`});
-    copy.style.fontFamily=getComputedStyle(model).fontFamily;
-    copy.style.fontSize=model.style.fontSize;
-    copy.textContent=model.textContent;
-    els.guide.append(copy);
+    const rect=els.textGuide.querySelector('.glyph-svg').getBoundingClientRect();
+    const guideRect=els.guide.getBoundingClientRect();
+    const arrowOffsetX=rect.left-guideRect.left,arrowOffsetY=rect.top-guideRect.top;
+    const ink=visibleInk(model,rect.width,rect.height);
+    if(!ink.body)return;
+    const routePoints=item.strokes.flat();
+    const routeBounds={
+      left:Math.min(...routePoints.map(p=>p[0])),right:Math.max(...routePoints.map(p=>p[0])),
+      top:Math.min(...routePoints.map(p=>p[1])),bottom:Math.max(...routePoints.map(p=>p[1]))
+    };
+    const pointFor=([x,y])=>[
+      ink.body.left+(x-routeBounds.left)/(routeBounds.right-routeBounds.left||1)*(ink.body.right-ink.body.left),
+      ink.body.top+(y-routeBounds.top)/(routeBounds.bottom-routeBounds.top||1)*(ink.body.bottom-ink.body.top)
+    ];
+    const redCanvas=document.createElement('canvas');
+    redCanvas.className='demo-canvas';
+    redCanvas.width=ink.canvas.width;redCanvas.height=ink.canvas.height;
+    els.textGuide.append(redCanvas);
+    const redContext=redCanvas.getContext('2d');
+    const source=ink.canvas.getContext('2d').getImageData(0,0,ink.canvas.width,ink.canvas.height).data;
+    const frame=redContext.createImageData(redCanvas.width,redCanvas.height);
     const pointer=svg('g',{class:'demo-pointer'});
     pointer.append(
       svg('path',{class:'demo-arrow-shaft',d:'M -18 -2.7 L -5 -2.7 L -5 2.7 L -18 2.7 Z'}),
       svg('path',{class:'demo-arrow-tip',d:'M -7 -7 L 3 0 L -7 7 Z'})
     );
     els.guide.append(pointer);
-    for(const stroke of item.strokes){
-      if(token!==state.demoToken)return;
-      const path=svg('path',{class:'demo-mask-stroke',d:pathData(stroke)});
-      mask.append(path);
+    const paths=item.strokes.map(stroke=>svg('path',{class:'demo-path',d:pathData(stroke,pointFor)}));
+    paths.forEach(path=>els.guide.append(path));
+    const samples=[];const lengths=[];
+    let totalLength=0;
+    for(const path of paths){
       const length=path.getTotalLength();
-      path.style.strokeDasharray=String(length);
-      path.style.strokeDashoffset=String(length);
-      await new Promise(resolve=>{
-        state.demoResolve=resolve;
-        const duration=Math.max(800,Math.min(1700,length*9));
-        let start;
-        const step=time=>{
-          if(token!==state.demoToken){state.demoResolve=null;resolve();return}
-          if(start===undefined)start=time;
-          const progress=Math.min(1,(time-start)/duration);
-          const distance=length*progress;
-          const here=path.getPointAtLength(distance);
-          const before=path.getPointAtLength(Math.max(0,distance-1));
-          const after=path.getPointAtLength(Math.min(length,distance+1));
-          const angle=Math.atan2(after.y-before.y,after.x-before.x)*180/Math.PI;
-          path.style.strokeDashoffset=String(length-distance);
-          pointer.setAttribute('transform',`translate(${here.x} ${here.y}) rotate(${angle})`);
-          if(progress<1)state.demoFrame=requestAnimationFrame(step);
-          else{state.demoFrame=0;state.demoResolve=null;resolve()}
-        };
-        state.demoFrame=requestAnimationFrame(step);
-      });
+      lengths.push(length);
+      for(let distance=0;distance<=length;distance+=2){
+        const p=path.getPointAtLength(distance);samples.push([p.x,p.y,totalLength+distance]);
+      }
+      const end=path.getPointAtLength(length);samples.push([end.x,end.y,totalLength+length]);
+      totalLength+=length;
     }
+    const reveal=[];
+    for(const [x,y] of ink.body.pixels){
+      let nearest=Infinity,at=0;
+      for(const [px,py,distanceAlong] of samples){
+        const distance=(x-px)**2+(y-py)**2;
+        if(distance<nearest){nearest=distance;at=distanceAlong}
+      }
+      const index=(y*redCanvas.width+x)*4;
+      reveal.push({index,at:at/totalLength,alpha:source[index+3]});
+    }
+    for(const mark of ink.other){
+      for(const [x,y] of mark.pixels){
+        const index=(y*redCanvas.width+x)*4;
+        reveal.push({index,at:.9+.1*(y-mark.top)/(mark.bottom-mark.top||1),alpha:source[index+3]});
+      }
+    }
+    const duration=Math.max(1500,Math.min(4800,totalLength*11));
+    await new Promise(resolve=>{
+      state.demoResolve=resolve;
+      let start;
+      const step=time=>{
+        if(token!==state.demoToken){state.demoResolve=null;resolve();return}
+        if(start===undefined)start=time;
+        const progress=Math.min(1,(time-start)/duration);
+        const distance=totalLength*progress;
+        let strokeIndex=0,within=distance;
+        while(strokeIndex<lengths.length-1&&within>lengths[strokeIndex])within-=lengths[strokeIndex++];
+        const path=paths[strokeIndex],length=lengths[strokeIndex];
+        const here=path.getPointAtLength(Math.min(length,within));
+        const before=path.getPointAtLength(Math.max(0,within-1));
+        const after=path.getPointAtLength(Math.min(length,within+1));
+        const angle=Math.atan2(after.y-before.y,after.x-before.x)*180/Math.PI;
+        let tipX=here.x,tipY=here.y,nearest=Infinity;
+        for(const [x,y] of ink.body.pixels){
+          const distance=(x-here.x)**2+(y-here.y)**2;
+          if(distance<nearest){nearest=distance;tipX=x;tipY=y}
+        }
+        pointer.setAttribute('transform',`translate(${tipX+arrowOffsetX} ${tipY+arrowOffsetY}) rotate(${angle})`);
+        for(const pixel of reveal)if(pixel.at<=progress){
+          frame.data[pixel.index]=185;frame.data[pixel.index+1]=64;
+          frame.data[pixel.index+2]=85;frame.data[pixel.index+3]=pixel.alpha;
+        }
+        redContext.putImageData(frame,0,0);
+        if(progress<1)state.demoFrame=requestAnimationFrame(step);
+        else{state.demoFrame=0;state.demoResolve=null;resolve()}
+      };
+      state.demoFrame=requestAnimationFrame(step);
+    });
     if(token!==state.demoToken)return;
     pointer.remove();
-    for(const dot of item.dots||[]){
-      const [x,y]=boardPoint(dot);
-      mask.append(svg('circle',{class:'demo-mask-dot',cx:x,cy:y,r:15}));
-    }
-    // Finish with the complete printed glyph, including any edges the route
-    // did not touch. The animation still reveals it progressively above.
-    mask.append(svg('rect',{x:0,y:0,width:rect.width,height:rect.height,fill:'#fff'}));
+    paths.forEach(path=>path.remove());
     els.status.textContent=t().statusDemoDone;
     return;
   }
@@ -626,3 +718,4 @@ els.inkButtons.forEach(button=>button.addEventListener('click',()=>{
 }));
 window.addEventListener('resize',resizeCanvas);
 render();resizeCanvas();
+document.fonts.load('100px "Noto Naskh Arabic"').then(()=>{if(state.view==='letter')fitGuide()});

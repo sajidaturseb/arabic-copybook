@@ -43,6 +43,7 @@ main{min-width:0;padding:22px 28px 32px}
 h2{font-size:clamp(1.6rem,5.4vw,2.2rem);line-height:1.1;margin:0}
 .count{flex:none;color:#245494;background:#e7f0fb;border-radius:999px;padding:6px 11px;font-size:.83rem;font-weight:700}
 .item-list{display:flex;flex-direction:column;gap:10px;padding:3px 2px 13px}
+@font-face{font-family:"Noto Naskh Arabic";src:url("NotoNaskhArabic.ttf") format("truetype");font-weight:400 700;font-display:swap}
 .item{width:100%;min-height:74px;border:1px solid #d8e4f2;border-radius:15px;background:#fff;color:var(--ink);box-shadow:0 3px 0 #dce8f6;display:grid;grid-template-columns:42px 54px 1fr;align-items:center;gap:12px;text-align:left;padding:8px 17px}
 .item:hover{background:#f0f6ff;border-color:#5f91d0}
 .item-number{font-size:.88rem;font-weight:800;color:#3569ad}
@@ -272,3 +273,7 @@ footer{color:#6b7d73}
 .board:not(.stage-words) .glyph-model{flex:none;line-height:1}
 .board:not(.stage-words) .glyph-svg{display:block;width:100%;height:100%;flex:none;overflow:visible}
 .board:not(.stage-words) .glyph-svg text{font-family:"Noto Naskh Arabic","Traditional Arabic",serif;fill:currentColor}
+.board.isolated-letter .glyph-svg{opacity:0}
+.glyph-ink-canvas,.demo-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.demo-canvas{z-index:1}
+.guide .demo-path{opacity:0;pointer-events:none}
