@@ -57,7 +57,7 @@ const aynRoute=[[[.56,.34],[.44,.35],[.40,.43],[.48,.48],[.59,.49],[.50,.54],[.4
 const sinRoute=[[[.79,.49],[.76,.59],[.70,.58],[.68,.46],[.65,.58],[.58,.57],[.56,.45],[.53,.58],[.46,.59],[.38,.55],[.31,.59],[.30,.70],[.40,.76],[.54,.75]]];
 const sadRoute=[[[.76,.48],[.75,.38],[.66,.34],[.57,.40],[.58,.52],[.72,.54],[.56,.56],[.39,.54],[.30,.58],[.29,.69],[.39,.76],[.54,.75]]];
 const extraRoutes={
-  'ء':{strokes:[[[.50,.225],[.50,.32],[.50,.42],[.50,.51],[.50,.60]],[[.60,.31],[.52,.30],[.45,.36],[.48,.43],[.58,.43]],[[.43,.47],[.62,.47]]],dots:[]},
+  'ء':{strokes:[[[.80,.24],[.61,.20],[.43,.25],[.28,.40],[.34,.54],[.55,.58],[.68,.55],[.52,.65],[.30,.71],[.25,.79],[.46,.75],[.65,.73],[.82,.73]]],dots:[]},
   'ي':{strokes:[baStroke],dots:[[.55,.74],[.44,.77]]},
   'م':{strokes:[[[.60,.43],[.55,.34],[.45,.36],[.41,.45],[.50,.53],[.61,.51],[.62,.43]],[[.56,.54],[.51,.66],[.39,.73],[.28,.71]]],dots:[]},
   'ل':{strokes:[[[.61,.23],[.61,.39],[.60,.56],[.51,.63],[.37,.64],[.28,.58],[.27,.47]]],dots:[]},
@@ -85,7 +85,9 @@ items.letters = letterOrder.map(([char,ru,tt])=>{
   const pilot=pilotLetters.get(char)||{};
   const route=extraRoutes[char]||{};
   return {...route,...pilot,char,name:{ru,tt},
-    hint:pilot.hint||{ru:'Посмотрите на образец и напишите букву на линии.',tt:'Үрнәккә карап, хәрефне сызык өстенә языгыз.'},
+    hint:pilot.hint||(char==='ء'
+      ?{ru:'Напишите только хамзу, без алифа: она стоит на линии.',tt:'Әлифсез хәмзәне генә языгыз: ул сызык өстендә тора.'}
+      :{ru:'Посмотрите на образец и напишите букву на линии.',tt:'Үрнәккә карап, хәрефне сызык өстенә языгыз.'}),
     textGuide:pilot.strokes||route.strokes?undefined:char,measure:undefined};
 });
 const alifStroke=[[[.50,.225],[.50,.32],[.50,.42],[.50,.51],[.50,.60]]];
@@ -379,14 +381,20 @@ function fitGuide(){
   glyph.setAttribute('x',rect.width/2);
   const lineShift=state.stage==='letters'?isolatedLineShift[activeLetter().char]:0;
   if(lineShift===undefined)throw new Error('Isolated letter has no line placement');
+  const standaloneHamza=state.stage==='letters'&&activeLetter().char==='ء';
   let low=1,high=300;
-  for(let i=0;i<15;i++){
-    const size=(low+high)/2;
-    glyph.style.fontSize=`${size}px`;
-    glyph.setAttribute('y',rect.height*.61+size*lineShift);
-    const box=glyph.getBBox();
-    if(box.x>=14&&box.x+box.width<=rect.width-14&&box.y>=44&&box.y+box.height<=rect.height-18)low=size;
-    else high=size;
+  if(standaloneHamza){
+    // Naskh reports a tall invisible box for ء; size it from the board instead.
+    low=Math.min(220,rect.width*.8,rect.height*.74);
+  }else{
+    for(let i=0;i<15;i++){
+      const size=(low+high)/2;
+      glyph.style.fontSize=`${size}px`;
+      glyph.setAttribute('y',rect.height*.61+size*lineShift);
+      const box=glyph.getBBox();
+      if(box.x>=14&&box.x+box.width<=rect.width-14&&box.y>=44&&box.y+box.height<=rect.height-18)low=size;
+      else high=size;
+    }
   }
   glyph.style.fontSize=`${low}px`;
   glyph.setAttribute('y',rect.height*.61+low*lineShift);
@@ -416,7 +424,7 @@ function renderChoices(){
     const button=document.createElement('button');
     button.type='button';
     button.className='item';
-    const shownChar=item.char==='ء'?'أ':item.char;
+    const shownChar=item.char;
     button.setAttribute('aria-label',`${item.name[state.lang]}: ${shownChar}`);
     const number=document.createElement('span');
     number.className='item-number';number.textContent=String(index+1).padStart(2,'0');
@@ -470,7 +478,7 @@ function render(resetInk=true){
   els.practice.hidden=false;
   renderExerciseChoices();
   const item=activeItem();
-  const displayedChar=state.stage==='letters'&&item.char==='ء'?'أ':item.char;
+  const displayedChar=item.char;
   const wordStage=state.stage==='words';
   els.practiceTitle.textContent=wordStage?(state.lang==='ru'?'Три слова':'Өч сүз'):state.stage==='letters'?item.name[state.lang]:state.stage==='forms'?t().stage2:state.stage==='marks'?t().stage3:t().stage4;
   els.practiceHint.textContent=wordStage?(state.lang==='ru'?'Смотрите на слова справа и пишите их на трёх линиях.':'Уң яктагы сүзләргә карап, аларны өч сызыкка языгыз.'):item.hint[state.lang];
@@ -576,6 +584,11 @@ async function showDemo(){
     const arrowOffsetX=rect.left-guideRect.left,arrowOffsetY=rect.top-guideRect.top;
     const ink=visibleInk(model,rect.width,rect.height);
     if(!ink.body)return;
+    if(activeLetter().char==='ء'){
+      const all=[ink.body,...ink.other];
+      ink.body={left:Math.min(...all.map(part=>part.left)),right:Math.max(...all.map(part=>part.right)),top:Math.min(...all.map(part=>part.top)),bottom:Math.max(...all.map(part=>part.bottom)),pixels:all.flatMap(part=>part.pixels)};
+      ink.other=[];
+    }
     const routePoints=item.strokes.flat();
     const routeBounds={
       left:Math.min(...routePoints.map(p=>p[0])),right:Math.max(...routePoints.map(p=>p[0])),
